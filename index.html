@@ -1,78 +1,112 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>인생 강화하기 v3.0 - 썸네일 에디션</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>인생 강화하기 v4.0 (진화 에디션)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'sans-serif'],
+            game: ['"Jua"', 'sans-serif'],
+            comic: ['"Black Han Sans"', '"Jua"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
   <style>
-    :root {
-      --font-comic: 'Black Han Sans', 'Jua', sans-serif;
-      --font-game: 'Jua', 'Noto Sans KR', sans-serif;
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
-    * { box-sizing: border-box; }
+    html, body {
+      touch-action: manipulation;
+      overflow-x: hidden;
+      min-height: 100vh;
+      user-select: none;
+    }
+    button, input, label {
+      touch-action: manipulation;
+    }
+
     body {
       font-family: 'Noto Sans KR', sans-serif;
       background: #070b14;
       color: #f8fafc;
-      min-height: 100vh;
-      overflow-x: hidden;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.35s ease, color 0.35s ease;
     }
-    .font-comic { font-family: var(--font-comic); letter-spacing: 0.02em; }
-    .font-game { font-family: var(--font-game); }
+    html:not(.dark) body {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
 
-    /* 코믹 텍스트 외곽선 & 광택 */
+    .font-comic { font-family: 'Black Han Sans', 'Jua', sans-serif; letter-spacing: 0.02em; }
+    .font-game { font-family: 'Jua', 'Noto Sans KR', sans-serif; }
+
     .comic-title {
-      font-family: var(--font-comic);
-      background: linear-gradient(180deg, #fff6b7 0%, #fbbf24 42%, #d97706 78%, #92400e 100%);
+      font-family: 'Black Han Sans', 'Jua', sans-serif;
+      background: linear-gradient(180deg, #fff6b7 0%, #fbbf24 45%, #d97706 82%, #92400e 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 3px 0 #451a03) drop-shadow(0 6px 14px rgba(245, 158, 11, 0.5));
+      filter: drop-shadow(0 2px 0 #451a03) drop-shadow(0 4px 10px rgba(245, 158, 11, 0.4));
+    }
+    .metal-num {
+      font-family: 'Black Han Sans', 'Jua', sans-serif;
+      background: linear-gradient(180deg, #ffffff 0%, #fde68a 45%, #f59e0b 80%, #92400e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 0 #451a03) drop-shadow(0 0 16px rgba(251, 191, 36, 0.75));
     }
     .comic-stroke {
       text-shadow:
         -2px -2px 0 #0f172a, 2px -2px 0 #0f172a,
         -2px 2px 0 #0f172a, 2px 2px 0 #0f172a,
-        0 4px 10px rgba(0,0,0,0.85);
-    }
-    .metal-num {
-      font-family: var(--font-comic);
-      background: linear-gradient(180deg, #ffffff 0%, #fde68a 45%, #f59e0b 80%, #92400e 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 4px 0 #451a03) drop-shadow(0 0 18px rgba(251, 191, 36, 0.75));
+        0 4px 10px rgba(0, 0, 0, 0.85);
     }
 
-    /* 3D 황금 강화 버튼 & 광택 스윕 */
+    /* 글래스 패널 (다크/라이트 대응) */
+    .glass-panel {
+      background: rgba(12, 18, 32, 0.84);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    html:not(.dark) .glass-panel {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    /* 3D 황금 강화 버튼 */
     .btn-gold-main {
       position: relative;
       overflow: hidden;
       background: linear-gradient(180deg, #fef08a 0%, #fbbf24 30%, #f59e0b 72%, #b45309 100%);
       border: 3px solid #fffbeb;
       color: #451a03;
-      box-shadow:
-        0 7px 0 #78350f,
-        0 12px 28px rgba(245, 158, 11, 0.55),
-        inset 0 2px 0 rgba(255,255,255,0.85);
+      box-shadow: 0 6px 0 #78350f, 0 12px 24px rgba(245, 158, 11, 0.5), inset 0 2px 0 rgba(255, 255, 255, 0.85);
       transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
     }
     .btn-gold-main::after {
       content: '';
       position: absolute;
       top: -40%; left: -60%;
-      width: 38%; height: 180%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.75), transparent);
+      width: 36%; height: 180%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
       transform: rotate(22deg);
-      animation: shineSweep 3.2s infinite;
+      animation: shineSweep 3s infinite;
     }
     .btn-gold-main:active:not(:disabled) {
       transform: translateY(5px);
-      box-shadow: 0 2px 0 #78350f, 0 4px 12px rgba(245, 158, 11, 0.45);
+      box-shadow: 0 1px 0 #78350f, 0 4px 10px rgba(245, 158, 11, 0.45);
     }
     .btn-gold-main:disabled {
       filter: grayscale(0.75) brightness(0.75);
@@ -83,74 +117,105 @@
       35%, 100% { left: 135%; }
     }
 
-    /* 보조 3D 버튼 */
     .btn-3d {
       transition: transform 0.08s ease, box-shadow 0.08s ease;
-      box-shadow: 0 4px 0 rgba(0,0,0,0.45);
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.38);
     }
     .btn-3d:active:not(:disabled) {
       transform: translateY(3px);
-      box-shadow: 0 1px 0 rgba(0,0,0,0.45);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.38);
     }
-    .btn-3d:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    /* 다크 글래스 패널 */
-    .glass-panel {
-      background: rgba(10, 15, 28, 0.78);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(251, 191, 36, 0.25);
-      box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+    .btn-3d:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
-    /* 배경 씬 전환 */
-    .stage-bg-layer {
-      transition: background 0.8s ease, opacity 0.6s ease;
+    /* 캐릭터 4가지 표정/모션 애니메이션 */
+    @keyframes charIdle {
+      0%, 100% { transform: translateY(0) scaleY(1); }
+      50% { transform: translateY(-5px) scaleY(1.015); }
     }
+    @keyframes charTense {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(-3px, 1px) rotate(-1.5deg); }
+      50% { transform: translate(3px, -1px) rotate(1.5deg); }
+      75% { transform: translate(-2px, 1px) rotate(-1deg); }
+    }
+    @keyframes charCheer {
+      0%, 100% { transform: translateY(0) scale(1); }
+      30% { transform: translateY(-22px) scale(1.08) rotate(-3deg); }
+      60% { transform: translateY(-8px) scale(1.04) rotate(3deg); }
+    }
+    @keyframes charDespair {
+      0% { transform: translateY(0) scale(1); }
+      35% { transform: translateY(14px) scale(0.94, 0.88) rotate(-4deg); }
+      100% { transform: translateY(10px) scale(0.96, 0.92) rotate(-2deg); }
+    }
+    .expr-idle { animation: charIdle 2.6s ease-in-out infinite; }
+    .expr-tense { animation: charTense 0.16s linear infinite; }
+    .expr-cheer { animation: charCheer 0.55s ease-in-out 2; }
+    .expr-despair { animation: charDespair 0.6s ease-out forwards; }
 
-    /* 망치 내려치기 & 모루 충격파 */
-    @keyframes hammerSwing {
-      0%   { transform: rotate(-18deg) translate(0, 0); }
-      35%  { transform: rotate(-68deg) translate(-12px, -22px); }
-      62%  { transform: rotate(22deg) translate(20px, 28px); }
-      78%  { transform: rotate(12deg) translate(12px, 16px); }
+    /* SVG 표정 레이어 토글 */
+    .face-idle, .face-tense, .face-cheer, .face-despair { display: none; }
+    .expr-idle .face-idle { display: inline; }
+    .expr-tense .face-tense { display: inline; }
+    .expr-cheer .face-cheer { display: inline; }
+    .expr-despair .face-despair { display: inline; }
+
+    /* 망치 타격 & 차징 */
+    @keyframes hammerCharge {
+      0% { transform: rotate(-20deg) scale(1); filter: drop-shadow(0 0 0px #fbbf24); }
+      100% { transform: rotate(-72deg) scale(1.16); filter: drop-shadow(0 0 26px #fde047); }
+    }
+    @keyframes hammerSlam {
+      0% { transform: rotate(-70deg) translate(-10px, -22px); }
+      55% { transform: rotate(24deg) translate(20px, 26px); }
       100% { transform: rotate(-18deg) translate(0, 0); }
     }
-    .hammer-swing {
-      transform-origin: 78% 72%;
-      animation: hammerSwing 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    .hammer-charging {
+      transform-origin: 78% 74%;
+      animation: hammerCharge 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .hammer-slam {
+      transform-origin: 78% 74%;
+      animation: hammerSlam 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    /* 나락 흑백 효과 */
+    .abyss-grayscale {
+      filter: grayscale(1) contrast(1.25) !important;
+      transition: filter 0.15s ease;
+    }
+
+    /* 충격파 링 */
     @keyframes shockRing {
-      0%   { transform: translate(-50%, -50%) scale(0.25); opacity: 0.95; border-width: 8px; }
-      100% { transform: translate(-50%, -50%) scale(2.6); opacity: 0; border-width: 1px; }
+      0% { transform: translate(-50%, -50%) scale(0.25); opacity: 0.95; border-width: 8px; }
+      100% { transform: translate(-50%, -50%) scale(2.7); opacity: 0; border-width: 1px; }
     }
     .shock-ring {
-      position: absolute;
-      left: 50%; top: 58%;
-      width: 120px; height: 54px;
-      border-radius: 50%;
-      border: 6px solid #fde047;
+      position: absolute; left: 50%; top: 62%;
+      width: 120px; height: 50px;
+      border-radius: 50%; border: 6px solid #fde047;
       pointer-events: none;
       animation: shockRing 0.55s ease-out forwards;
     }
 
-    /* 성공/실패 코믹 말풍선 */
+    /* 코믹 스탬프 */
     @keyframes popStamp {
-      0%   { transform: translate(-50%, -50%) scale(0.3) rotate(-14deg); opacity: 0; }
-      18%  { transform: translate(-50%, -50%) scale(1.14) rotate(4deg); opacity: 1; }
-      32%  { transform: translate(-50%, -50%) scale(1) rotate(-2deg); opacity: 1; }
-      82%  { transform: translate(-50%, -56%) scale(1) rotate(-2deg); opacity: 1; }
+      0% { transform: translate(-50%, -50%) scale(0.25) rotate(-14deg); opacity: 0; }
+      18% { transform: translate(-50%, -50%) scale(1.15) rotate(4deg); opacity: 1; }
+      32% { transform: translate(-50%, -50%) scale(1) rotate(-2deg); opacity: 1; }
+      82% { transform: translate(-50%, -55%) scale(1) rotate(-2deg); opacity: 1; }
       100% { transform: translate(-50%, -78%) scale(0.92) rotate(0deg); opacity: 0; }
     }
     .comic-stamp {
-      position: absolute;
-      left: 50%; top: 24%;
-      z-index: 30;
+      position: absolute; left: 50%; top: 24%; z-index: 35;
       pointer-events: none;
       animation: popStamp 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* 흔들림 */
+    /* 화면 흔들림 */
     @keyframes shakeLight {
       0%,100% { transform: translate(0,0); }
       25% { transform: translate(-5px,3px); }
@@ -166,470 +231,293 @@
       80% { transform: translate(-4px,3px) rotate(-0.5deg); }
     }
     .shake-light { animation: shakeLight 0.28s ease; }
-    .shake-heavy { animation: shakeHeavy 0.55s ease; }
+    .shake-heavy { animation: shakeHeavy 0.58s ease; }
 
-    /* 부유 텍스트 */
+    /* 플로팅 텍스트 */
     @keyframes floatUp {
       0% { opacity: 1; transform: translate(-50%, 0) scale(0.85); }
       20% { transform: translate(-50%, -18px) scale(1.12); }
-      100% { opacity: 0; transform: translate(-50%, -76px) scale(0.95); }
+      100% { opacity: 0; transform: translate(-50%, -82px) scale(0.96); }
     }
     .float-txt {
       position: fixed; pointer-events: none; z-index: 95;
-      animation: floatUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+      animation: floatUp 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
     }
 
-    /* 전구 흔들림 & 번개 펄스 */
-    @keyframes bulbSwing {
-      0%, 100% { transform: rotate(-4deg); }
-      50% { transform: rotate(4deg); }
+    /* 고단계 텐션 비네트 */
+    #tensionVignette {
+      background: radial-gradient(circle at center, transparent 22%, rgba(0, 0, 0, 0.92) 85%);
+      transition: opacity 0.28s ease;
     }
-    .bulb-swing { transform-origin: top center; animation: bulbSwing 4.2s ease-in-out infinite; }
 
-    @keyframes lightningPulse {
-      0%, 100% { opacity: 0.72; filter: drop-shadow(0 0 8px #fde047); }
-      50% { opacity: 1; filter: drop-shadow(0 0 18px #fef08a); }
-    }
-    .lightning-pulse { animation: lightningPulse 1.8s ease-in-out infinite; }
-
-    /* 스크롤바 */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-thumb { background: rgba(251, 191, 36, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb { background: rgba(251, 191, 36, 0.38); border-radius: 9999px; }
   </style>
 </head>
 <body>
-  <!-- 전체화면 파티클(금화/지폐/스파크/불꽃) 캔버스 -->
+  <!-- 파티클 캔버스 & 플래시 & 텐션 비네트 -->
   <canvas id="fxCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
   <div id="flashLayer" class="fixed inset-0 pointer-events-none z-40 opacity-0 transition-opacity duration-200"></div>
+  <div id="tensionVignette" class="fixed inset-0 pointer-events-none z-30 opacity-0"></div>
 
-  <!-- 승급 컷인 배너 -->
-  <div id="cutinWrap" class="fixed inset-0 z-[75] hidden items-center justify-center pointer-events-none px-4">
-    <div id="cutinBox" class="w-full max-w-2xl rounded-2xl bg-gradient-to-r from-amber-500 via-yellow-200 to-orange-500 border-4 border-white py-4 px-6 text-center shadow-[0_0_50px_rgba(251,191,36,0.9)]">
-      <div class="text-xs font-black tracking-widest text-amber-950 uppercase">LIFE BREAKTHROUGH!</div>
-      <div id="cutinTitle" class="font-comic text-2xl sm:text-4xl text-slate-950 mt-0.5">+20 다중우주 창조주 달성!</div>
-    </div>
-  </div>
-
-  <!-- 업적 토스트 -->
+  <!-- 업적/알림 토스트 -->
   <div id="toastWrap" class="fixed bottom-4 right-4 z-[85] flex flex-col gap-2 max-w-xs w-full pointer-events-none px-2"></div>
 
-  <div id="appRoot" class="max-w-[1440px] mx-auto px-2.5 sm:px-4 py-2.5 pb-10">
+  <!-- 메인 앱 래퍼 -->
+  <div id="appRoot" class="max-w-[1440px] mx-auto px-2.5 sm:px-4 py-2.5 pb-12">
 
-    <!-- 상단 타이틀 & 재화 바 -->
+    <!-- 상단 깔끔한 핵심 HUD (보유금 / 현재 단계 & 계급 / 최종 성공 확률 + 유틸 버튼) -->
     <header class="glass-panel rounded-2xl px-3.5 py-2.5 mb-3">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-yellow-300 via-amber-500 to-orange-700 border-2 border-amber-200 flex items-center justify-center text-2xl shadow-lg">🔨</div>
-          <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <h1 class="comic-title text-2xl sm:text-3xl leading-none">인생 강화하기</h1>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-600 text-white border border-rose-300 shadow">v3.0 썸네일 에디션</span>
-              <span id="slotBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/30 text-indigo-200 border border-indigo-400/40">슬롯 1</span>
-            </div>
-            <div id="saveStatus" class="text-[11px] text-amber-100/70">백수에서 신까지! 인생역전 강화 시뮬레이터</div>
-          </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🔨</span>
+          <h1 class="comic-title text-xl sm:text-2xl leading-none">인생 강화하기 v4.0</h1>
+          <span id="slotBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/25 text-indigo-300 border border-indigo-400/40">슬롯 1</span>
         </div>
-
         <div class="flex items-center gap-1.5">
-          <button onclick="switchTab('save')" class="btn-3d px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold">💾 저장/소리</button>
-          <button onclick="toggleMute()" id="btnTopMute" class="btn-3d px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-sm">🔊</button>
+          <button onclick="toggleFastMode()" id="btnFastMode" class="btn-3d px-2.5 py-1.5 rounded-xl bg-slate-800 text-slate-200 dark:bg-slate-800 border border-slate-600 text-[11px] font-bold" title="고단계 텐션 연출 켜기/끄기">⚡텐션 ON</button>
+          <button onclick="toggleMute()" id="btnTopMute" class="btn-3d px-2.5 py-1.5 rounded-xl bg-slate-800 text-white border border-slate-600 text-xs">🔊</button>
+          <button onclick="toggleTheme()" id="btnTheme" class="btn-3d px-2.5 py-1.5 rounded-xl bg-slate-800 text-white border border-slate-600 text-xs">☀️</button>
+          <button onclick="switchTab('save')" class="btn-3d px-2.5 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">💾 설정</button>
         </div>
       </div>
 
-      <!-- 재화 스트립 -->
-      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 mt-2.5 pt-2.5 border-t border-white/10 text-xs">
-        <div class="rounded-xl bg-black/40 border border-emerald-500/30 px-3 py-1.5">
-          <div class="text-[10px] text-emerald-300/80">보유 자본금</div>
-          <div id="uiMoney" class="font-black text-sm sm:text-base text-emerald-400 truncate">0원</div>
+      <!-- 3대 핵심 수치 강조 -->
+      <div class="grid grid-cols-3 gap-2">
+        <div class="rounded-xl bg-black/30 dark:bg-black/45 border border-emerald-500/35 px-3 py-2">
+          <div class="text-[10px] sm:text-xs text-emerald-500 dark:text-emerald-300 font-bold">보유 자본금</div>
+          <div id="uiMoney" class="font-black text-base sm:text-xl text-emerald-600 dark:text-emerald-400 truncate">0원</div>
+          <div id="uiAuto" class="text-[10px] text-sky-500 dark:text-sky-300 font-bold truncate">+0원/초</div>
         </div>
-        <div class="rounded-xl bg-black/40 border border-sky-500/30 px-3 py-1.5">
-          <div class="text-[10px] text-sky-300/80">초당 자동 수익</div>
-          <div id="uiAuto" class="font-bold text-sm sm:text-base text-sky-400 truncate">+0원/초</div>
+        <div class="rounded-xl bg-black/30 dark:bg-black/45 border border-amber-500/40 px-3 py-2 text-center">
+          <div class="text-[10px] sm:text-xs text-amber-500 dark:text-amber-300 font-bold">현재 단계 & 계급</div>
+          <div id="uiHudStage" class="font-comic text-base sm:text-xl text-amber-500 dark:text-amber-300 truncate">+0 흙수저 백수</div>
+          <div id="uiHudSub" class="text-[10px] text-slate-400 truncate">흑역사 0 · 0 PP</div>
         </div>
-        <div class="rounded-xl bg-black/40 border border-purple-500/30 px-3 py-1.5">
-          <div class="text-[10px] text-purple-300/80">흑역사 조각</div>
-          <div id="uiShards" class="font-black text-sm sm:text-base text-purple-300">0개</div>
-        </div>
-        <div class="rounded-xl bg-black/40 border border-rose-500/30 px-3 py-1.5">
-          <div class="text-[10px] text-rose-300/80">대출 부채</div>
-          <div id="uiDebt" class="font-bold text-sm sm:text-base text-rose-400 truncate">0원</div>
-        </div>
-        <div class="col-span-2 sm:col-span-1 rounded-xl bg-black/40 border border-amber-500/30 px-3 py-1.5">
-          <div class="text-[10px] text-amber-300/80">환생 포인트</div>
-          <div id="uiPP" class="font-black text-sm sm:text-base text-amber-400">0 PP</div>
+        <div class="rounded-xl bg-black/30 dark:bg-black/45 border border-cyan-500/35 px-3 py-2 text-right">
+          <div class="text-[10px] sm:text-xs text-cyan-500 dark:text-cyan-300 font-bold">최종 성공 확률</div>
+          <div class="font-comic text-base sm:text-2xl text-cyan-500 dark:text-cyan-300"><span id="uiHudSucc">100</span>%</div>
+          <div id="uiHudFever" class="text-[10px] text-orange-400 font-bold">피버 +0%</div>
         </div>
       </div>
 
-      <!-- 실시간 시장 이벤트 & 임대 정산 바 -->
-      <div class="mt-2 rounded-xl px-3 py-1.5 bg-gradient-to-r from-indigo-950/90 via-slate-900/90 to-amber-950/70 border border-amber-400/25 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div class="flex items-center gap-2 font-bold">
+      <!-- 시장 이벤트 & 임대 정산 진행 바 -->
+      <div class="mt-2 rounded-xl px-3 py-1.5 bg-slate-900/80 text-white border border-amber-400/25 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-1.5 font-bold">
           <span id="mktIcon">🌤️</span>
           <span id="mktName" class="text-amber-300">평온한 시장</span>
-          <span id="mktDesc" class="font-normal text-slate-300">모든 경제 지표 정상</span>
+          <span id="mktDesc" class="font-normal text-slate-300 hidden sm:inline">모든 지표 정상</span>
         </div>
         <div class="flex items-center gap-2 text-[11px] font-bold">
           <span class="px-2 py-0.5 rounded-full bg-white/10">변동 <span id="mktTimer">25</span>초</span>
-          <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">임대 정산 <span id="rentTimer">10</span>초</span>
+          <div class="flex items-center gap-1.5">
+            <span class="text-emerald-300">임대 <span id="rentTimer">10</span>초</span>
+            <div class="w-14 h-2 bg-slate-700 rounded-full overflow-hidden">
+              <div id="rentBar" class="h-full bg-emerald-400 transition-all duration-300" style="width:0%"></div>
+            </div>
+          </div>
         </div>
       </div>
     </header>
 
-    <!-- 메인 레이아웃: 좌/중앙 썸네일 비주얼 스테이지 + 우측 탭 패널 -->
+    <!-- 메인 2단 그리드 -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
 
-      <!-- 좌측/중앙 (7컬럼): 썸네일 에디션 강화 스테이지 -->
+      <!-- 좌측/중앙 (7컬럼): 6단계 진화 캐릭터 + 4단계 망치/모루 스테이지 -->
       <div class="lg:col-span-7 flex flex-col gap-3">
-        <section id="heroStage" class="relative rounded-3xl overflow-hidden border-2 border-amber-400/60 shadow-[0_0_45px_rgba(245,158,11,0.25)] min-h-[450px] sm:min-h-[500px] flex flex-col justify-between p-3 sm:p-4">
+        <section id="heroStage" class="relative rounded-3xl overflow-hidden border-2 border-amber-400/60 shadow-2xl min-h-[470px] sm:min-h-[520px] flex flex-col justify-between p-3 sm:p-4 text-white">
 
-          <!-- 동적 배경 SVG (반지하 vs 황금 도시 + 대각선 번개 분할) -->
-          <div id="stageBg" class="absolute inset-0 z-0 pointer-events-none">
-            <!-- 좌측 반지하 방 -->
-            <div id="bgLeftPoor" class="absolute inset-0 stage-bg-layer" style="background: linear-gradient(160deg, #27322d 0%, #3b4439 45%, #232721 100%); clip-path: polygon(0 0, 56% 0, 42% 100%, 0 100%);">
-              <!-- 창문 & 곰팡이 벽 -->
-              <svg class="w-full h-full opacity-90" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice">
-                <!-- 벽 얼룩/균열 -->
-                <path d="M40 90 L75 130 L62 175 L88 210" stroke="#18201b" stroke-width="3" fill="none" opacity="0.6"/>
-                <path d="M240 60 L225 120 L248 155" stroke="#18201b" stroke-width="2.5" fill="none" opacity="0.5"/>
-                <!-- 깨진 창문 -->
-                <rect x="28" y="88" width="130" height="120" rx="4" fill="#1e293b" stroke="#475569" stroke-width="7"/>
-                <rect x="35" y="95" width="116" height="106" fill="#334155"/>
-                <line x1="93" y1="88" x2="93" y2="208" stroke="#475569" stroke-width="6"/>
-                <line x1="28" y1="148" x2="158" y2="148" stroke="#475569" stroke-width="6"/>
-                <path d="M42 105 L68 132 L54 148" stroke="#cbd5e1" stroke-width="1.5" fill="none" opacity="0.5"/>
-                <!-- 흔들리는 전구 -->
-                <g class="bulb-swing">
-                  <line x1="210" y1="0" x2="210" y2="78" stroke="#111827" stroke-width="3"/>
-                  <ellipse cx="210" cy="86" rx="14" ry="18" fill="#fef08a" opacity="0.9"/>
-                  <circle cx="210" cy="92" r="55" fill="#fde047" opacity="0.14"/>
-                </g>
-                <!-- 바닥 장판 & 박스 -->
-                <rect x="0" y="340" width="600" height="160" fill="#2c2a21"/>
-                <rect x="18" y="300" width="68" height="58" rx="3" fill="#8b6b43" stroke="#3f2e18" stroke-width="3"/>
-                <line x1="18" y1="322" x2="86" y2="322" stroke="#5a4326" stroke-width="3"/>
-              </svg>
+          <!-- 6단계 동적 배경 SVG 컨테이너 -->
+          <div id="stageBgWrap" class="absolute inset-0 z-0 pointer-events-none"></div>
+          <div class="absolute inset-0 z-0 pointer-events-none bg-gradient-to-t from-black/80 via-black/15 to-black/45"></div>
+
+          <!-- 상단 상태 칩 -->
+          <div class="relative z-10 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span id="uiTierChip" class="px-2.5 py-1 rounded-full bg-black/65 border border-amber-400/60 text-xs font-game text-amber-300">Tier 0 · 반지하</span>
+              <span id="uiHammerChip" class="px-2.5 py-1 rounded-full bg-black/65 border border-sky-400/50 text-xs font-bold text-sky-200">🔨 나무 망치</span>
+              <span id="uiTitleChip" class="hidden px-2.5 py-1 rounded-full bg-purple-900/80 border border-purple-400 text-xs font-bold text-purple-200"></span>
             </div>
-
-            <!-- 우측 황금 도시 / 우주 -->
-            <div id="bgRightRich" class="absolute inset-0 stage-bg-layer" style="background: radial-gradient(circle at 75% 22%, #312e81 0%, #0f172a 52%, #020617 100%); clip-path: polygon(56% 0, 100% 0, 100% 100%, 42% 100%);">
-              <svg class="w-full h-full" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice">
-                <!-- 별빛 -->
-                <circle cx="420" cy="52" r="2" fill="#fef08a"/>
-                <circle cx="510" cy="80" r="2.5" fill="#fff"/>
-                <circle cx="365" cy="110" r="1.8" fill="#93c5fd"/>
-                <circle cx="555" cy="40" r="2" fill="#fde047"/>
-                <!-- 야경 빌딩 실루엣 -->
-                <g fill="#0b1224" stroke="#38bdf8" stroke-width="1" opacity="0.88">
-                  <rect x="330" y="160" width="52" height="220"/>
-                  <rect x="392" y="110" width="62" height="270"/>
-                  <rect x="466" y="140" width="54" height="240"/>
-                  <rect x="528" y="90" width="68" height="290"/>
-                </g>
-                <!-- 빌딩 조명 -->
-                <g fill="#fde047" opacity="0.7">
-                  <rect x="404" y="130" width="8" height="8"/><rect x="420" y="130" width="8" height="8"/>
-                  <rect x="404" y="152" width="8" height="8"/><rect x="434" y="152" width="8" height="8"/>
-                  <rect x="478" y="165" width="9" height="9"/><rect x="496" y="190" width="9" height="9"/>
-                  <rect x="542" y="118" width="10" height="10"/><rect x="562" y="145" width="10" height="10"/>
-                </g>
-                <!-- 황금 스포츠카 실루엣 -->
-                <g transform="translate(305, 298) scale(0.95)">
-                  <path d="M10 42 L38 22 L105 18 L145 34 L172 38 L172 54 L10 54 Z" fill="url(#goldCarGrad)" stroke="#451a03" stroke-width="2.5"/>
-                  <circle cx="48" cy="54" r="13" fill="#0f172a" stroke="#fde047" stroke-width="3"/>
-                  <circle cx="136" cy="54" r="13" fill="#0f172a" stroke="#fde047" stroke-width="3"/>
-                  <path d="M46 25 L98 22 L124 34 L46 34 Z" fill="#1e293b" opacity="0.8"/>
-                  <defs>
-                    <linearGradient id="goldCarGrad" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="#fef08a"/>
-                      <stop offset="50%" stop-color="#f59e0b"/>
-                      <stop offset="100%" stop-color="#92400e"/>
-                    </linearGradient>
-                  </defs>
-                </g>
-                <!-- 골드바 더미 -->
-                <g transform="translate(320, 355)">
-                  <polygon points="0,35 15,15 70,15 55,35" fill="#fde047" stroke="#78350f" stroke-width="2"/>
-                  <polygon points="48,35 63,15 118,15 103,35" fill="#fbbf24" stroke="#78350f" stroke-width="2"/>
-                  <polygon points="24,18 39,-2 94,-2 79,18" fill="#fef08a" stroke="#78350f" stroke-width="2"/>
-                </g>
-              </svg>
-            </div>
-
-            <!-- 중앙 대각선 황금 번개 슬래시 -->
-            <svg class="absolute inset-0 w-full h-full lightning-pulse" viewBox="0 0 800 500" preserveAspectRatio="none">
-              <polyline points="452,0 412,130 436,142 382,290 408,302 336,500" fill="none" stroke="#fef08a" stroke-width="6" stroke-linejoin="round"/>
-              <polyline points="452,0 412,130 436,142 382,290 408,302 336,500" fill="none" stroke="#f59e0b" stroke-width="14" stroke-linejoin="round" opacity="0.4"/>
-            </svg>
-            <!-- 가독성 그라데이션 -->
-            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/45"></div>
-          </div>
-
-          <!-- 스테이지 상단: 성공률 배지 & 좌/우 계급 배지 -->
-          <div class="relative z-10 flex flex-wrap items-start justify-between gap-2">
-            <!-- 좌: 흙수저 출발 배지 -->
-            <div class="flex items-center gap-1.5 rounded-xl bg-black/60 border border-stone-400/50 px-2.5 py-1 text-xs shadow-lg">
-              <span class="text-base">🥄</span>
-              <div>
-                <div class="font-comic text-stone-200 leading-none">[+0] 흙수저 백수</div>
-                <div class="text-[10px] text-stone-400">시작 구간</div>
-              </div>
-            </div>
-
-            <!-- 중앙: 현재 성공률 강조 배지 -->
-            <div class="rounded-full bg-slate-950/90 border-2 border-amber-400 px-4 py-1 shadow-[0_0_20px_rgba(251,191,36,0.5)] text-center">
-              <span class="font-comic text-sm sm:text-base text-amber-300">성공률 <span id="uiHeroSucc">100</span>%</span>
-              <span id="uiHeroFever" class="ml-1.5 text-[11px] font-bold text-orange-400 hidden">(피버 +0%)</span>
-            </div>
-
-            <!-- 우: 현재 최고/목표 배지 -->
-            <div class="flex items-center gap-1.5 rounded-xl bg-black/60 border border-amber-400/70 px-2.5 py-1 text-xs shadow-lg">
-              <span class="text-base">👑</span>
-              <div class="text-right">
-                <div id="uiRightBadgeTitle" class="font-comic text-amber-300 leading-none">[+20] 다중우주 창조주</div>
-                <div id="uiRightBadgeSub" class="text-[10px] text-cyan-300">현재 테마: 반지하</div>
-              </div>
+            <div class="flex items-center gap-1.5">
+              <span id="chipProt" class="px-2 py-0.5 rounded-full bg-blue-900/80 border border-blue-400/60 text-xs font-bold text-blue-200">🛡️ 0</span>
+              <span id="chipLuck" class="px-2 py-0.5 rounded-full bg-emerald-900/80 border border-emerald-400/60 text-xs font-bold text-emerald-200">🍀 0</span>
+              <button onclick="openChoiceEvent()" id="btnEventAlert" class="hidden animate-bounce px-2.5 py-0.5 rounded-full bg-rose-600 border border-yellow-300 text-xs font-black text-white">❗ 돌발 이벤트</button>
             </div>
           </div>
 
-          <!-- 스테이지 중앙: 좌측 흙수저 캐릭터 / 중앙 모루+망치 / 우측 재벌 캐릭터 -->
-          <div class="relative z-10 grid grid-cols-12 items-end gap-1 my-2 flex-1">
-            <!-- 좌측 주인공 (흙수저 상태일 때 강조) -->
-            <div id="leftCharWrap" class="col-span-3 flex flex-col items-center justify-end transition-all duration-500">
-              <svg class="w-24 sm:w-32 h-32 sm:h-40 drop-shadow-[0_6px_12px_rgba(0,0,0,0.85)]" viewBox="0 0 140 170">
-                <!-- 몸통: 초록 츄리닝 -->
-                <path d="M38 118 Q70 98 102 118 L112 162 L28 162 Z" fill="#2f855a" stroke="#0f172a" stroke-width="4"/>
-                <line x1="70" y1="112" x2="70" y2="162" stroke="#ffffff" stroke-width="3"/>
-                <line x1="42" y1="120" x2="36" y2="156" stroke="#ffffff" stroke-width="2.5"/>
-                <line x1="98" y1="120" x2="104" y2="156" stroke="#ffffff" stroke-width="2.5"/>
-                <!-- 얼굴 -->
-                <circle cx="70" cy="72" r="28" fill="#fbd38d" stroke="#0f172a" stroke-width="4"/>
-                <!-- 부스스한 머리 -->
-                <path d="M40 66 Q45 35 72 36 Q102 36 102 68 L94 56 L82 64 L70 52 L56 64 L46 56 Z" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
-                <!-- 당황한 눈 & 땀방울 -->
-                <circle cx="59" cy="72" r="4" fill="#0f172a"/><circle cx="81" cy="72" r="4" fill="#0f172a"/>
-                <path d="M58 86 Q70 79 82 86" stroke="#0f172a" stroke-width="3" fill="none"/>
-                <path d="M98 58 Q106 70 98 76 Q90 70 98 58 Z" fill="#60a5fa" stroke="#0f172a" stroke-width="1.5"/>
-                <!-- 컵라면 -->
-                <polygon points="48,136 92,136 86,162 54,162" fill="#f8fafc" stroke="#0f172a" stroke-width="3"/>
-                <rect x="49" y="136" width="42" height="9" fill="#ef4444"/>
-                <line x1="60" y1="122" x2="72" y2="138" stroke="#d69e2e" stroke-width="3"/>
-                <line x1="66" y1="120" x2="78" y2="138" stroke="#d69e2e" stroke-width="3"/>
-              </svg>
-              <span class="px-2 py-0.5 rounded-md bg-stone-900/90 border border-stone-500 text-[10px] font-bold text-stone-200 -mt-2">컵라면 투혼</span>
-            </div>
+          <!-- 중앙 무대: 진화 캐릭터 (좌/중앙) + 진화 망치 & 모루 (우/중앙) -->
+          <div class="relative z-10 grid grid-cols-12 items-end gap-2 my-2 flex-1">
+            <div id="shockContainer" class="absolute inset-0 pointer-events-none"></div>
+            <div id="stampContainer" class="absolute inset-0 pointer-events-none"></div>
 
-            <!-- 중앙: 대장간 모루 & 망치 & 거대 +N -->
-            <div class="col-span-6 relative flex flex-col items-center justify-end pb-1">
-              <!-- 충격파 링 삽입 위치 -->
-              <div id="shockContainer" class="absolute inset-0 pointer-events-none"></div>
-              <!-- 코믹 말풍선/스탬프 삽입 위치 -->
-              <div id="stampContainer" class="absolute inset-0 pointer-events-none"></div>
-
-              <!-- 현재 계급 명칭 배너 -->
-              <div class="mb-1 px-3 py-0.5 rounded-full bg-slate-950/85 border border-amber-400/70 text-center shadow-lg">
-                <span id="uiStageTitle" class="font-game text-sm sm:text-base text-amber-200">[+0] 흙수저 백수</span>
+            <!-- 캐릭터 영역 (외부 PNG assets/char_N.png 우선 시도 -> 실패 시 인라인 SVG 자동 폴백) -->
+            <div class="col-span-6 flex flex-col items-center justify-end relative">
+              <div id="charMotionWrap" class="expr-idle relative flex items-center justify-center w-40 h-44 sm:w-52 sm:h-56">
+                <img id="charCustomImg" alt="캐릭터" class="hidden max-w-full max-h-full object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.85)]" />
+                <div id="charSvgWrap" class="w-full h-full flex items-center justify-center"></div>
               </div>
-
-              <!-- 모루 + 망치 SVG + 거대 레벨 숫자 -->
-              <div class="relative flex items-center justify-center w-full h-36 sm:h-44">
-                <!-- 망치 -->
-                <svg id="hammerSvg" class="w-28 sm:w-36 h-28 sm:h-36 -mr-10 -mt-10 z-20 cursor-pointer" onclick="attemptEnhance()" viewBox="0 0 180 180">
-                  <g transform="rotate(-18 90 90)">
-                    <!-- 나무 자루 -->
-                    <rect x="82" y="65" width="16" height="92" rx="6" fill="#92400e" stroke="#291202" stroke-width="4"/>
-                    <rect x="85" y="72" width="4" height="78" fill="#b45309" opacity="0.7"/>
-                    <!-- 강철 헤드 -->
-                    <rect x="34" y="28" width="112" height="48" rx="8" fill="#64748b" stroke="#0f172a" stroke-width="5"/>
-                    <rect x="40" y="34" width="100" height="14" rx="4" fill="#cbd5e1" opacity="0.65"/>
-                    <rect x="34" y="58" width="112" height="14" rx="4" fill="#334155" opacity="0.6"/>
-                  </g>
-                </svg>
-
-                <!-- 거대 +N 금속 텍스트 -->
-                <div id="uiBigLevel" class="metal-num text-5xl sm:text-7xl absolute right-2 sm:right-6 bottom-8 z-20 pointer-events-none">+0</div>
-
-                <!-- 모루 SVG -->
-                <svg class="w-40 sm:w-52 h-24 sm:h-28 absolute bottom-0 left-1/2 -translate-x-1/2 z-10 drop-shadow-[0_10px_20px_rgba(0,0,0,0.85)]" viewBox="0 0 240 120">
-                  <path d="M18 32 L182 32 Q218 32 230 18 Q210 56 178 60 L156 60 L166 92 L192 104 L192 114 L46 114 L46 104 L74 92 L84 60 L54 60 Q28 56 18 32 Z" fill="#475569" stroke="#0f172a" stroke-width="5" stroke-linejoin="round"/>
-                  <path d="M28 36 L178 36 Q204 36 216 26 L175 46 L48 46 Z" fill="#94a3b8" opacity="0.6"/>
-                </svg>
+              <div id="uiCharCaption" class="px-3 py-0.5 rounded-full bg-black/75 border border-amber-400/50 text-xs font-game text-amber-200 -mt-1">
+                [+0] 흙수저 백수
               </div>
             </div>
 
-            <!-- 우측 주인공 (황금 망토 + 선글라스) -->
-            <div id="rightCharWrap" class="col-span-3 flex flex-col items-center justify-end transition-all duration-500">
-              <svg class="w-24 sm:w-32 h-32 sm:h-40 drop-shadow-[0_6px_14px_rgba(245,158,11,0.5)]" viewBox="0 0 140 170">
-                <!-- 황금 망토 -->
-                <path d="M32 106 L12 164 L128 164 L108 106 Z" fill="url(#capeGrad)" stroke="#451a03" stroke-width="4"/>
-                <!-- 수트 -->
-                <path d="M40 112 Q70 98 100 112 L106 164 L34 164 Z" fill="#0f172a" stroke="#f59e0b" stroke-width="3"/>
-                <polygon points="70,112 58,145 70,158 82,145" fill="#fde047"/>
-                <!-- 얼굴 -->
-                <circle cx="70" cy="68" r="27" fill="#fcd5b5" stroke="#0f172a" stroke-width="4"/>
-                <!-- 리젠트 헤어 -->
-                <path d="M40 62 Q42 32 75 30 Q105 32 100 64 Q85 46 68 50 Q52 46 40 62 Z" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
-                <!-- 선글라스 -->
-                <rect x="46" y="59" width="21" height="13" rx="3" fill="#020617" stroke="#fbbf24" stroke-width="2"/>
-                <rect x="73" y="59" width="21" height="13" rx="3" fill="#020617" stroke="#fbbf24" stroke-width="2"/>
-                <line x1="67" y1="64" x2="73" y2="64" stroke="#fbbf24" stroke-width="2.5"/>
-                <!-- 자신감 미소 -->
-                <path d="M58 82 Q70 90 84 80" stroke="#0f172a" stroke-width="3" fill="none"/>
-                <defs>
-                  <linearGradient id="capeGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#fef08a"/>
-                    <stop offset="60%" stop-color="#f59e0b"/>
-                    <stop offset="100%" stop-color="#b45309"/>
-                  </linearGradient>
-                </defs>
+            <!-- 모루 & 4단계 진화 망치 + 거대 금속 +N -->
+            <div class="col-span-6 flex flex-col items-center justify-end relative h-44 sm:h-56">
+              <div id="uiBigLevel" class="metal-num text-5xl sm:text-7xl absolute top-1 right-1 sm:right-4 z-20 pointer-events-none">+0</div>
+              <!-- 4단계 진화 망치 SVG -->
+              <div id="hammerWrap" onclick="attemptEnhance()" class="w-32 h-32 sm:w-40 sm:h-40 z-20 cursor-pointer -mb-8 mr-4"></div>
+              <!-- 모루 SVG -->
+              <svg class="w-40 sm:w-52 h-20 sm:h-24 z-10 drop-shadow-[0_10px_18px_rgba(0,0,0,0.85)]" viewBox="0 0 240 120">
+                <path d="M18 32 L182 32 Q218 32 230 18 Q210 56 178 60 L156 60 L166 92 L192 104 L192 114 L46 114 L46 104 L74 92 L84 60 L54 60 Q28 56 18 32 Z" fill="#475569" stroke="#0f172a" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M28 36 L178 36 Q204 36 216 26 L175 46 L48 46 Z" fill="#cbd5e1" opacity="0.55"/>
               </svg>
-              <span class="px-2 py-0.5 rounded-md bg-amber-950/90 border border-amber-400 text-[10px] font-bold text-amber-300 -mt-2">성공의 제왕</span>
             </div>
           </div>
 
-          <!-- 스테이지 하단: 3가지 강화 모드 + 메인 황금 강화하기 버튼 + 알바 버튼 -->
+          <!-- 하단 엄지 친화적 조작부 (확률 바 + 3모드 + 강화/알바/타이밍) -->
           <div class="relative z-20 space-y-2">
-            <!-- 확률 바 & 피버 / 재기 퀘스트 -->
-            <div class="rounded-xl bg-black/70 border border-white/15 px-3 py-2 backdrop-blur-sm">
-              <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden flex mb-1.5">
+            <!-- 확률 바 -->
+            <div class="rounded-xl bg-black/75 border border-white/15 px-3 py-1.5 backdrop-blur-sm">
+              <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden flex mb-1">
                 <div id="barSucc" class="bg-emerald-400 h-full transition-all duration-300" style="width:100%"></div>
                 <div id="barMain" class="bg-amber-400 h-full transition-all duration-300" style="width:0%"></div>
                 <div id="barDown" class="bg-orange-500 h-full transition-all duration-300" style="width:0%"></div>
                 <div id="barDest" class="bg-rose-600 h-full transition-all duration-300" style="width:0%"></div>
               </div>
-              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold">
+              <div class="flex flex-wrap items-center justify-between gap-1 text-[11px] font-bold">
                 <div class="flex items-center gap-2.5">
                   <span class="text-emerald-400">성공 <span id="pSucc">100%</span></span>
                   <span class="text-amber-300">유지 <span id="pMain">0%</span></span>
                   <span class="text-orange-400">하락 <span id="pDown">0%</span></span>
                   <span class="text-rose-400">나락 <span id="pDest">0%</span></span>
                 </div>
-                <div class="flex items-center gap-2">
-                  <span class="text-blue-300" id="chipProt">🛡️0</span>
-                  <span class="text-emerald-300" id="chipLuck">🍀0</span>
-                  <span id="chipComeback" class="hidden px-2 py-0.5 rounded bg-sky-500/30 text-sky-200 border border-sky-400/40">⚡재기 0/12</span>
-                </div>
+                <span id="chipComeback" class="hidden px-2 py-0.5 rounded bg-sky-500/35 text-sky-200 border border-sky-400/50 cursor-pointer" onclick="openTimingModal(true)">⚡ 재기 퀘스트 도전!</span>
               </div>
             </div>
 
-            <!-- 모드 선택 3종 -->
-            <div class="grid grid-cols-3 gap-2 text-xs">
+            <!-- 3가지 강화 모드 -->
+            <div class="grid grid-cols-3 gap-1.5 text-xs">
               <button onclick="setMode('normal')" id="mNormal" class="rounded-xl py-1.5 px-2 border-2 border-amber-400 bg-amber-500/25 font-bold text-left">
                 <div class="font-game text-sm text-amber-200">일반 강화</div>
                 <div class="text-[10px] text-amber-100/80">표준 비용·확률</div>
               </button>
-              <button onclick="setMode('safe')" id="mSafe" class="rounded-xl py-1.5 px-2 border-2 border-slate-600 bg-black/55 font-bold text-left">
+              <button onclick="setMode('safe')" id="mSafe" class="rounded-xl py-1.5 px-2 border-2 border-slate-600 bg-black/60 font-bold text-left">
                 <div class="font-game text-sm text-sky-300">안전 보강</div>
-                <div class="text-[10px] text-slate-300">비용 2.2배·하락X</div>
+                <div class="text-[10px] text-slate-300">2.2배·하락X</div>
               </button>
-              <button onclick="setMode('allin')" id="mAllin" class="rounded-xl py-1.5 px-2 border-2 border-slate-600 bg-black/55 font-bold text-left">
+              <button onclick="setMode('allin')" id="mAllin" class="rounded-xl py-1.5 px-2 border-2 border-slate-600 bg-black/60 font-bold text-left">
                 <div class="font-game text-sm text-rose-300">올인 도박</div>
                 <div class="text-[10px] text-slate-300">1.5배·성공 +2</div>
               </button>
             </div>
 
-            <!-- 메인 CTA 버튼 -->
-            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-              <button id="btnEnhance" onclick="attemptEnhance()" class="sm:col-span-7 btn-gold-main rounded-2xl py-3 px-4 flex flex-col items-center justify-center cursor-pointer">
-                <span class="font-comic text-2xl sm:text-3xl leading-none flex items-center gap-1.5">
-                  <span>강화하기</span><span class="text-xl">👆</span>
-                </span>
-                <span id="uiCost" class="text-xs font-black text-amber-950 mt-0.5">비용: 500원</span>
+            <!-- 메인 액션 버튼 (강화하기 + 빠른 알바 + 타이밍 알바) -->
+            <div class="grid grid-cols-12 gap-2">
+              <button id="btnEnhance" onclick="attemptEnhance()" class="col-span-6 sm:col-span-6 btn-gold-main rounded-2xl py-3 px-2 flex flex-col items-center justify-center">
+                <span class="font-comic text-2xl sm:text-3xl leading-none">강화하기 👆</span>
+                <span id="uiCost" class="text-[11px] sm:text-xs font-black text-amber-950 mt-0.5">비용: 500원</span>
               </button>
-              <button id="btnWork" onclick="doWork(event)" class="sm:col-span-5 btn-3d rounded-2xl bg-gradient-to-b from-emerald-400 to-teal-700 border-2 border-emerald-200/80 text-white py-3 px-3 flex flex-col items-center justify-center">
-                <span id="uiWorkName" class="font-game text-lg leading-tight">💼 폐지 줍기</span>
-                <span id="uiWorkSub" class="text-[11px] font-bold text-emerald-100 mt-0.5">+150원 (콤보 x1.0)</span>
+              <button id="btnWork" onclick="doWork(event)" class="col-span-3 sm:col-span-3 btn-3d rounded-2xl bg-gradient-to-b from-emerald-400 to-teal-700 border-2 border-emerald-200/80 text-white py-2.5 px-1.5 flex flex-col items-center justify-center">
+                <span id="uiWorkName" class="font-game text-sm sm:text-base leading-tight text-center">💼 폐지 줍기</span>
+                <span id="uiWorkSub" class="text-[10px] font-bold text-emerald-100 mt-0.5">+150원</span>
+              </button>
+              <button onclick="openTimingModal(false)" class="col-span-3 sm:col-span-3 btn-3d rounded-2xl bg-gradient-to-b from-violet-400 to-indigo-700 border-2 border-violet-200/80 text-white py-2.5 px-1.5 flex flex-col items-center justify-center">
+                <span class="font-game text-sm sm:text-base leading-tight">🎯 타이밍</span>
+                <span class="text-[10px] font-bold text-violet-100 mt-0.5">최대 3.5배!</span>
               </button>
             </div>
           </div>
         </section>
 
-        <!-- 실시간 강화 로그 -->
+        <!-- 실시간 로그 -->
         <section class="glass-panel rounded-2xl p-3">
           <div class="flex items-center justify-between mb-1.5">
-            <h3 class="font-game text-sm text-amber-300">📜 실시간 인생 역전 로그</h3>
+            <h3 class="font-game text-sm text-amber-500 dark:text-amber-300">📜 실시간 인생 역전 로그</h3>
             <span class="text-[10px] text-slate-400">최근 25건</span>
           </div>
-          <div id="logBox" class="h-32 overflow-y-auto space-y-1 text-xs pr-1"></div>
+          <div id="logBox" class="h-28 overflow-y-auto space-y-1 text-xs pr-1"></div>
         </section>
       </div>
 
-      <!-- 우측 (5컬럼): 다크 글래스 탭 패널 -->
+      <!-- 우측 (5컬럼): 6개 탭 관리 패널 (경제/아이템/대출·환생/스킨/업적·전당/저장·소리) -->
       <div class="lg:col-span-5 flex flex-col">
         <div class="glass-panel rounded-3xl overflow-hidden flex flex-col flex-1">
-          <div class="grid grid-cols-5 border-b border-white/10 bg-black/40 text-[11px] font-bold">
-            <button onclick="switchTab('econ')" data-tab="econ" class="tab-btn py-3 border-b-2 border-amber-400 text-amber-300">🏢 경제</button>
-            <button onclick="switchTab('shop')" data-tab="shop" class="tab-btn py-3 border-b-2 border-transparent text-slate-400">🎒 아이템</button>
-            <button onclick="switchTab('fin')" data-tab="fin" class="tab-btn py-3 border-b-2 border-transparent text-slate-400">🏦 대출/환생</button>
-            <button onclick="switchTab('ach')" data-tab="ach" class="tab-btn py-3 border-b-2 border-transparent text-slate-400">🏆 업적</button>
-            <button onclick="switchTab('save')" data-tab="save" class="tab-btn py-3 border-b-2 border-transparent text-slate-400">💾 저장</button>
+          <div class="grid grid-cols-6 border-b border-slate-500/20 bg-black/10 dark:bg-black/40 text-[10px] sm:text-xs font-bold">
+            <button onclick="switchTab('econ')" data-tab="econ" class="tab-btn py-3 border-b-2 border-amber-400 text-amber-500 dark:text-amber-300">🏢경제</button>
+            <button onclick="switchTab('shop')" data-tab="shop" class="tab-btn py-3 border-b-2 border-transparent text-slate-400">🎒상점</button>
+            <button onclick="switchTab('fin')" data-tab="fin" class="tab-btn py-3 border-b-2 border-transparent text-slate-400">🏦환생</button>
+            <button onclick="switchTab('skin')" data-tab="skin" class="tab-btn py-3 border-b-2 border-transparent text-slate-400">👕스킨</button>
+            <button onclick="switchTab('ach')" data-tab="ach" class="tab-btn py-3 border-b-2 border-transparent text-slate-400">🏆전당</button>
+            <button onclick="switchTab('save')" data-tab="save" class="tab-btn py-3 border-b-2 border-transparent text-slate-400">💾저장</button>
           </div>
 
-          <div class="p-3.5 overflow-y-auto max-h-[600px] space-y-4">
-            <!-- 경제 탭 -->
+          <div class="p-3.5 overflow-y-auto max-h-[610px] space-y-4">
+            <!-- TAB 1: 경제 -->
             <div id="tab-econ" class="tab-panel space-y-4">
               <div>
                 <div class="flex justify-between items-center mb-2">
-                  <h3 class="font-game text-base text-sky-300">🧑‍💼 비서 / 매니저 고용</h3>
+                  <h3 class="font-game text-base text-sky-500 dark:text-sky-300">🧑‍💼 비서 / 매니저 고용</h3>
                   <span class="text-[10px] text-slate-400">자동수익 + 확률 보정</span>
                 </div>
                 <div id="managerList" class="space-y-2"></div>
               </div>
-              <div class="pt-2 border-t border-white/10">
+              <div class="pt-2 border-t border-slate-500/20">
                 <div class="flex justify-between items-center mb-2">
-                  <h3 class="font-game text-base text-emerald-300">🏘️ 부동산 / 임대 수익</h3>
+                  <h3 class="font-game text-base text-emerald-500 dark:text-emerald-300">🏘️ 부동산 / 임대 수익</h3>
                   <span class="text-[10px] text-slate-400">10초마다 자동 정산</span>
                 </div>
                 <div id="estateList" class="space-y-2"></div>
               </div>
             </div>
 
-            <!-- 아이템 탭 -->
+            <!-- TAB 2: 상점 -->
             <div id="tab-shop" class="tab-panel hidden space-y-4">
               <div class="space-y-2">
-                <h3 class="font-game text-base text-amber-300">🛡️ 강화 보조 아이템</h3>
-                <div class="p-2.5 rounded-xl bg-black/40 border border-white/10 flex items-center justify-between gap-2">
+                <h3 class="font-game text-base text-amber-500 dark:text-amber-300">🛡️ 강화 보조 아이템</h3>
+                <div class="p-2.5 rounded-xl bg-black/10 dark:bg-black/40 border border-slate-500/20 flex items-center justify-between gap-2">
                   <div>
-                    <div class="font-bold text-sm">🛡️ 멘탈 보호권 <span id="cntProt" class="text-xs text-blue-300 ml-1">0</span></div>
+                    <div class="font-bold text-sm">🛡️ 멘탈 보호권 <span id="cntProt" class="text-xs text-blue-400 ml-1">0</span></div>
                     <div class="text-[11px] text-slate-400">나락(+0 초기화) 1회 방어</div>
                   </div>
                   <div class="flex flex-col gap-1">
-                    <button onclick="buyItem('protect','money')" id="bProtMoney" class="btn-3d px-2.5 py-1 rounded-lg bg-emerald-600 text-xs font-bold">5,000원</button>
-                    <button onclick="buyItem('protect','shard')" class="btn-3d px-2.5 py-1 rounded-lg bg-purple-600 text-[11px] font-bold">🔮 3조각</button>
+                    <button onclick="buyItem('protect','money')" id="bProtMoney" class="btn-3d px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">5,000원</button>
+                    <button onclick="buyItem('protect','shard')" class="btn-3d px-2.5 py-1 rounded-lg bg-purple-600 text-white text-[11px] font-bold">🔮 3조각</button>
                   </div>
                 </div>
-                <div class="p-2.5 rounded-xl bg-black/40 border border-white/10 flex items-center justify-between gap-2">
+                <div class="p-2.5 rounded-xl bg-black/10 dark:bg-black/40 border border-slate-500/20 flex items-center justify-between gap-2">
                   <div>
-                    <div class="font-bold text-sm">🍀 행운 부적 <span id="cntLuck" class="text-xs text-emerald-300 ml-1">0</span></div>
+                    <div class="font-bold text-sm">🍀 조상님 행운 부적 <span id="cntLuck" class="text-xs text-emerald-400 ml-1">0</span></div>
                     <div class="text-[11px] text-slate-400">다음 강화 성공률 +10%</div>
                   </div>
                   <div class="flex flex-col gap-1">
-                    <button onclick="buyItem('luck','money')" id="bLuckMoney" class="btn-3d px-2.5 py-1 rounded-lg bg-emerald-600 text-xs font-bold">3,000원</button>
-                    <button onclick="buyItem('luck','shard')" class="btn-3d px-2.5 py-1 rounded-lg bg-purple-600 text-[11px] font-bold">🔮 2조각</button>
+                    <button onclick="buyItem('luck','money')" id="bLuckMoney" class="btn-3d px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">3,000원</button>
+                    <button onclick="buyItem('luck','shard')" class="btn-3d px-2.5 py-1 rounded-lg bg-purple-600 text-white text-[11px] font-bold">🔮 2조각</button>
                   </div>
                 </div>
               </div>
-              <div class="pt-2 border-t border-white/10">
-                <h3 class="font-game text-base text-purple-300 mb-2">🏷️ 흑역사 칭호 교환</h3>
+              <div class="pt-2 border-t border-slate-500/20">
+                <h3 class="font-game text-base text-purple-400 mb-2">🏷️ 흑역사 칭호 교환</h3>
                 <div id="titleList" class="space-y-2"></div>
               </div>
-              <div class="pt-2 border-t border-white/10">
-                <h3 class="font-game text-base text-amber-300 mb-2">💎 플렉스 소비 (영구 버프)</h3>
+              <div class="pt-2 border-t border-slate-500/20">
+                <h3 class="font-game text-base text-amber-400 mb-2">💎 플렉스 소비 (영구 버프)</h3>
                 <div id="flexList" class="space-y-2"></div>
               </div>
             </div>
 
-            <!-- 대출/환생 탭 -->
+            <!-- TAB 3: 대출 & 환생 -->
             <div id="tab-fin" class="tab-panel hidden space-y-4">
-              <div class="p-3 rounded-2xl bg-black/40 border border-white/10">
+              <div class="p-3 rounded-2xl bg-black/10 dark:bg-black/40 border border-slate-500/20">
                 <div class="flex justify-between items-center mb-2">
-                  <h3 class="font-game text-base text-sky-300">🏦 신용대출 / 상환</h3>
+                  <h3 class="font-game text-base text-sky-400">🏦 신용대출 / 상환</h3>
                   <span class="text-[11px] text-rose-400 font-bold">10초당 2% 이자</span>
                 </div>
                 <div class="grid grid-cols-2 gap-2 text-xs mb-2.5">
-                  <div class="p-2 rounded-xl bg-slate-900/90"><div class="text-slate-400">대출 한도</div><div id="uiLoanLim" class="font-bold text-sky-400">0원</div></div>
-                  <div class="p-2 rounded-xl bg-slate-900/90"><div class="text-slate-400">현재 부채</div><div id="uiLoanDebt" class="font-bold text-rose-400">0원</div></div>
+                  <div class="p-2 rounded-xl bg-black/10 dark:bg-slate-900/90"><div class="text-slate-400">대출 한도</div><div id="uiLoanLim" class="font-bold text-sky-400">0원</div></div>
+                  <div class="p-2 rounded-xl bg-black/10 dark:bg-slate-900/90"><div class="text-slate-400">현재 부채</div><div id="uiLoanDebt" class="font-bold text-rose-400">0원</div></div>
                 </div>
-                <div class="grid grid-cols-2 gap-1.5 text-xs">
+                <div class="grid grid-cols-2 gap-1.5 text-xs text-white">
                   <button onclick="takeLoan(0.25)" class="btn-3d py-2 rounded-xl bg-sky-600 font-bold">25% 대출</button>
                   <button onclick="takeLoan(0.5)" class="btn-3d py-2 rounded-xl bg-indigo-600 font-bold">50% 대출</button>
                   <button onclick="repayLoan(0.5)" class="btn-3d py-2 rounded-xl bg-emerald-600 font-bold">50% 상환</button>
@@ -637,55 +525,86 @@
                 </div>
               </div>
 
-              <div class="p-3 rounded-2xl bg-gradient-to-br from-purple-950/60 to-amber-950/40 border border-amber-400/35">
+              <div class="p-3 rounded-2xl bg-gradient-to-br from-purple-600/15 to-amber-500/15 border border-amber-400/35">
                 <div class="flex justify-between items-center mb-1">
-                  <h3 class="font-game text-base text-amber-300">♻️ 환생 (프레스티지)</h3>
-                  <span class="text-[11px] text-purple-300 font-bold">조건: +12 이상</span>
+                  <h3 class="font-game text-base text-amber-400">♻️ 환생 (프레스티지)</h3>
+                  <span class="text-[11px] text-purple-400 font-bold">조건: +12 이상</span>
                 </div>
-                <p class="text-[11px] text-slate-300 mb-2.5">계급·자본·부동산을 초기화하고 영구 강화용 <b>PP</b>를 획득합니다.</p>
-                <div class="flex justify-between items-center bg-black/50 rounded-xl px-3 py-2 mb-2.5 text-xs">
+                <p class="text-[11px] text-slate-400 mb-2.5">계급·자본·부동산을 초기화하고 영구 강화용 <b>PP</b>를 획득합니다.</p>
+                <div class="flex justify-between items-center bg-black/20 dark:bg-black/50 rounded-xl px-3 py-2 mb-2.5 text-xs">
                   <span>획득 예정</span>
                   <span id="uiPGain" class="font-comic text-lg text-amber-400">0 PP</span>
                 </div>
-                <button id="btnPrestige" onclick="doPrestige()" class="btn-3d w-full py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-amber-500 font-game text-base">환생 실행하기</button>
+                <button id="btnPrestige" onclick="doPrestige()" class="btn-3d w-full py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-amber-500 text-white font-game text-base">환생 실행하기</button>
                 <div id="prestigeList" class="mt-3 space-y-2"></div>
               </div>
             </div>
 
-            <!-- 업적 탭 -->
-            <div id="tab-ach" class="tab-panel hidden space-y-3">
-              <div class="flex justify-between items-center">
-                <h3 class="font-game text-base text-amber-300">🏆 업적 도감</h3>
-                <span id="uiAchSum" class="text-xs font-bold text-amber-400">0 / 12</span>
+            <!-- TAB 4: 스킨 도감 & 표정 미리보기 & 커스텀 PNG -->
+            <div id="tab-skin" class="tab-panel hidden space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-game text-base text-amber-400">👕 6단계 스킨 도감</h3>
+                <button onclick="equipSkin('auto')" id="btnSkinAuto" class="btn-3d px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 text-xs font-bold">자동(현재계급)</button>
               </div>
-              <div class="text-xs bg-black/40 border border-white/10 rounded-xl p-2">
-                보너스: <b class="text-emerald-400">수익 +<span id="uiAchInc">0</span>%</b> / <b class="text-amber-400">확률 +<span id="uiAchLuck">0</span>%</b>
+              <div class="p-2.5 rounded-xl bg-black/10 dark:bg-black/40 border border-slate-500/20">
+                <div class="text-[11px] text-slate-400 mb-1.5 font-bold">표정/모션 미리보기 (스테이지 반영)</div>
+                <div class="grid grid-cols-4 gap-1.5 text-xs text-white">
+                  <button onclick="previewExpression('idle')" class="btn-3d py-1.5 rounded-lg bg-slate-700 font-bold">😌 대기</button>
+                  <button onclick="previewExpression('tense')" class="btn-3d py-1.5 rounded-lg bg-amber-600 font-bold">😰 긴장</button>
+                  <button onclick="previewExpression('cheer')" class="btn-3d py-1.5 rounded-lg bg-emerald-600 font-bold">🤩 환호</button>
+                  <button onclick="previewExpression('despair')" class="btn-3d py-1.5 rounded-lg bg-rose-600 font-bold">😭 오열</button>
+                </div>
               </div>
-              <div id="achList" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+              <div id="skinGrid" class="space-y-2"></div>
+              <div class="text-[10px] text-slate-400">
+                💡 로컬 폴더에 <code>assets/char_0.png</code> ~ <code>char_5.png</code> 파일을 넣거나 위 버튼으로 PNG를 직접 지정하면 SVG 대신 자동 표시됩니다.
+              </div>
             </div>
 
-            <!-- 저장/소리 탭 -->
-            <div id="tab-save" class="tab-panel hidden space-y-4">
-              <div class="p-3 rounded-2xl bg-black/40 border border-white/10 space-y-2.5">
-                <div class="flex justify-between items-center">
-                  <h3 class="font-game text-base text-amber-300">🎛️ 사운드 믹서</h3>
-                  <button onclick="toggleMute()" id="btnMixMute" class="px-2.5 py-1 rounded-lg bg-slate-700 text-xs font-bold">🔊 켜짐</button>
+            <!-- TAB 5: 업적 도감 & 명예의 전당 -->
+            <div id="tab-ach" class="tab-panel hidden space-y-4">
+              <div id="hofSection" class="p-3 rounded-2xl bg-gradient-to-r from-amber-500/20 to-purple-500/20 border border-amber-400/50">
+                <div class="flex items-center justify-between mb-1">
+                  <h3 class="font-game text-base text-amber-400">👑 명예의 전당 (+20 달성)</h3>
+                  <span id="hofStatus" class="text-[11px] font-bold text-slate-400">미달성</span>
                 </div>
-                <div class="text-xs flex justify-between"><span>볼륨</span><span id="uiVol">65%</span></div>
+                <div id="hofContent" class="text-xs text-slate-400">+20 다중우주 창조주에 최초 도달하면 영구 기록 카드가 등록됩니다.</div>
+              </div>
+
+              <div class="space-y-2">
+                <div class="flex justify-between items-center">
+                  <h3 class="font-game text-base text-amber-400">🏆 업적 도감</h3>
+                  <span id="uiAchSum" class="text-xs font-bold text-amber-400">0 / 12</span>
+                </div>
+                <div class="text-xs bg-black/10 dark:bg-black/40 border border-slate-500/20 rounded-xl p-2">
+                  영구 보너스: <b class="text-emerald-400">수익 +<span id="uiAchInc">0</span>%</b> / <b class="text-amber-400">확률 +<span id="uiAchLuck">0</span>%</b>
+                </div>
+                <div id="achList" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+              </div>
+            </div>
+
+            <!-- TAB 6: 저장/소리 -->
+            <div id="tab-save" class="tab-panel hidden space-y-4">
+              <div class="p-3 rounded-2xl bg-black/10 dark:bg-black/40 border border-slate-500/20 space-y-2.5">
+                <div class="flex justify-between items-center">
+                  <h3 class="font-game text-base text-amber-400">🎛️ 사운드 믹서</h3>
+                  <button onclick="toggleMute()" id="btnMixMute" class="px-2.5 py-1 rounded-lg bg-slate-700 text-white text-xs font-bold">🔊 켜짐</button>
+                </div>
+                <div class="text-xs flex justify-between"><span>마스터 볼륨</span><span id="uiVol">65%</span></div>
                 <input id="volSlider" type="range" min="0" max="100" value="65" oninput="setVol(this.value)" class="w-full accent-amber-400" />
                 <div class="grid grid-cols-3 gap-1.5 text-xs">
-                  <button onclick="setPreset('clay')" id="prClay" class="py-1.5 rounded-lg border font-bold">찰흙</button>
-                  <button onclick="setPreset('anvil')" id="prAnvil" class="py-1.5 rounded-lg border font-bold">모루</button>
-                  <button onclick="setPreset('iron')" id="prIron" class="py-1.5 rounded-lg border font-bold">철판</button>
+                  <button onclick="setPreset('clay')" id="prClay" class="py-1.5 rounded-lg border font-bold">가벼운 찰흙</button>
+                  <button onclick="setPreset('anvil')" id="prAnvil" class="py-1.5 rounded-lg border font-bold">표준 모루</button>
+                  <button onclick="setPreset('iron')" id="prIron" class="py-1.5 rounded-lg border font-bold">묵직한 철판</button>
                 </div>
               </div>
 
-              <div class="p-3 rounded-2xl bg-black/40 border border-white/10 space-y-2">
-                <h3 class="font-game text-base text-sky-300">💾 세이브 슬롯 (3개)</h3>
+              <div class="p-3 rounded-2xl bg-black/10 dark:bg-black/40 border border-slate-500/20 space-y-2">
+                <h3 class="font-game text-base text-sky-400">💾 세이브 슬롯 (3개)</h3>
                 <div id="slotList" class="space-y-2"></div>
               </div>
 
-              <div class="p-3 rounded-2xl bg-black/40 border border-white/10 grid grid-cols-2 gap-2">
+              <div class="p-3 rounded-2xl bg-black/10 dark:bg-black/40 border border-slate-500/20 grid grid-cols-2 gap-2 text-white">
                 <button onclick="exportJSON()" class="btn-3d py-2 rounded-xl bg-indigo-600 text-xs font-bold">⬇️ JSON 내보내기</button>
                 <label class="btn-3d py-2 rounded-xl bg-emerald-600 text-xs font-bold text-center cursor-pointer">
                   ⬆️ JSON 불러오기
@@ -699,43 +618,96 @@
     </div>
   </div>
 
-  <!-- 확인 모달 -->
-  <div id="cfmModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-[90] hidden items-center justify-center p-4">
-    <div class="glass-panel rounded-2xl max-w-sm w-full p-5 text-center border-amber-400/50">
-      <div class="text-4xl mb-1">⚠️</div>
-      <h3 id="cfmTitle" class="font-game text-xl text-amber-300">확인</h3>
-      <p id="cfmDesc" class="text-xs text-slate-300 mt-1 mb-4"></p>
+  <!-- 모달 1: 타이밍 알바 / 재기 퀘스트 미니게임 -->
+  <div id="timingModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[88] hidden items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl max-w-md w-full p-5 text-center border-2 border-violet-400/60">
+      <h3 id="timingTitle" class="font-comic text-2xl text-amber-300">🎯 타이밍 알바!</h3>
+      <p id="timingDesc" class="text-xs text-slate-300 mt-1 mb-4">움직이는 바를 초록(2배) 또는 황금 중앙(3.5배)에 맞춰 멈추세요!</p>
+
+      <div class="relative w-full h-10 bg-slate-800 rounded-2xl overflow-hidden border-2 border-slate-600 mb-4">
+        <!-- 초록 2x 존 (32%~68%) -->
+        <div class="absolute top-0 bottom-0 left-[32%] w-[36%] bg-emerald-500/60"></div>
+        <!-- 황금 3.5x 존 (45%~55%) -->
+        <div class="absolute top-0 bottom-0 left-[45%] w-[10%] bg-amber-300 shadow-[0_0_12px_#fde047]"></div>
+        <!-- 움직이는 커서 -->
+        <div id="timingCursor" class="absolute top-0 bottom-0 w-2 bg-white shadow-[0_0_10px_#fff]" style="left:0%"></div>
+      </div>
+
+      <div id="timingResult" class="text-sm font-bold text-amber-300 min-h-[24px] mb-3">준비 완료!</div>
+
       <div class="grid grid-cols-2 gap-2">
+        <button onclick="closeTimingModal()" class="btn-3d py-2.5 rounded-xl bg-slate-700 text-white text-sm font-bold">닫기</button>
+        <button id="btnTimingHit" onclick="hitTimingBar()" class="btn-gold-main py-2.5 rounded-xl font-comic text-xl">STOP! 🎯</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 모달 2: 인생 돌발 선택지 이벤트 -->
+  <div id="eventModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[89] hidden items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl max-w-md w-full p-5 border-2 border-amber-400/70">
+      <div class="flex items-center gap-2 mb-2">
+        <span id="evEmoji" class="text-3xl">🎲</span>
+        <div>
+          <div class="text-[11px] font-bold text-rose-400">인생 돌발 선택지!</div>
+          <h3 id="evTitle" class="font-game text-xl text-amber-300">이벤트 제목</h3>
+        </div>
+      </div>
+      <p id="evDesc" class="text-xs sm:text-sm text-slate-300 mb-4 leading-relaxed"></p>
+      <div id="evChoices" class="space-y-2"></div>
+    </div>
+  </div>
+
+  <!-- 모달 3: +20 최초 달성 엔딩 & 명예의 전당 -->
+  <div id="endingModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-[92] hidden items-center justify-center p-4">
+    <div class="glass-panel rounded-3xl max-w-md w-full p-6 text-center border-4 border-amber-300 shadow-[0_0_60px_rgba(251,191,36,0.65)]">
+      <div class="text-5xl mb-2">👑✨🌌</div>
+      <div class="text-xs font-black tracking-widest text-amber-300 uppercase">HALL OF FAME UNLOCKED</div>
+      <h2 class="font-comic text-3xl text-white mt-1 mb-2">+20 다중우주 창조주 달성!</h2>
+      <p class="text-xs text-slate-300 mb-4">흙수저 반지하에서 시작해 마침내 우주의 정점에 올랐습니다! 이후에도 끝없는 초월(+21+)이 가능합니다.</p>
+      <div id="endingStats" class="grid grid-cols-2 gap-2 text-xs mb-5 text-left"></div>
+      <button onclick="closeEndingModal()" class="btn-gold-main w-full py-3 rounded-2xl font-comic text-xl">계속 초월하기 🚀</button>
+    </div>
+  </div>
+
+  <!-- 모달 4: 확인 팝업 -->
+  <div id="cfmModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-[93] hidden items-center justify-center p-4">
+    <div class="glass-panel rounded-2xl max-w-sm w-full p-5 text-center border border-amber-400/50">
+      <div class="text-4xl mb-1">⚠️</div>
+      <h3 id="cfmTitle" class="font-game text-xl text-amber-400">확인</h3>
+      <p id="cfmDesc" class="text-xs text-slate-300 mt-1 mb-4"></p>
+      <div class="grid grid-cols-2 gap-2 text-white">
         <button onclick="closeCfm()" class="py-2 rounded-xl bg-slate-700 text-xs font-bold">취소</button>
-        <button id="cfmOk" class="py-2 rounded-xl bg-rose-600 text-xs font-bold">실행</button>
+        <button id="cfmOk" class="py-2 rounded-xl bg-rose-600 text-xs font-bold">확인</button>
       </div>
     </div>
   </div>
 
   <script>
-    /* ================= 데이터 정의 ================= */
+    /* =========================================================================
+       1. 핵심 게임 데이터 (계급, 6단계 티어, 4단계 망치, 이벤트, 업적)
+       ========================================================================= */
     const STAGES = [
-      { lv:0, title:"흙수저 백수", work:"폐지 줍기", auto:60, click:150, cost:500, succ:100, main:0, down:0, dest:0 },
-      { lv:1, title:"편의점 야간 알바", work:"바코드 찍기", auto:150, click:300, cost:1100, succ:92, main:8, down:0, dest:0 },
-      { lv:2, title:"배달 라이더", work:"할증 배달", auto:320, click:620, cost:2400, succ:85, main:15, down:0, dest:0 },
-      { lv:3, title:"중소기업 신입", work:"야근 수당", auto:700, click:1250, cost:5500, succ:78, main:16, down:6, dest:0 },
-      { lv:4, title:"대기업 공채", work:"보고서 결재", auto:1500, click:2500, cost:12000, succ:72, main:18, down:10, dest:0 },
-      { lv:5, title:"억대 연봉 과장", work:"프로젝트 수주", auto:3300, click:5000, cost:27000, succ:66, main:20, down:14, dest:0 },
-      { lv:6, title:"1타 스타 강사", work:"현강 특강", auto:7200, click:10000, cost:60000, succ:60, main:22, down:18, dest:0 },
-      { lv:7, title:"메가 인플루언서", work:"라이브 방송", auto:16000, click:21000, cost:135000, succ:54, main:24, down:22, dest:0 },
-      { lv:8, title:"미슐랭 오너셰프", work:"시그니처 요리", auto:36000, click:44000, cost:300000, succ:49, main:26, down:25, dest:0 },
-      { lv:9, title:"스타트업 대표", work:"투자 유치", auto:82000, click:92000, cost:680000, succ:44, main:28, down:28, dest:0 },
-      { lv:10, title:"대기업 임원", work:"이사회 결재", auto:190000, click:195000, cost:1550000, succ:40, main:28, down:24, dest:8 },
-      { lv:11, title:"강남 건물주", work:"임대 계약", auto:430000, click:410000, cost:3500000, succ:36, main:27, down:25, dest:12 },
-      { lv:12, title:"헤지펀드 매니저", work:"공매도 스퀴즈", auto:980000, click:870000, cost:8000000, succ:33, main:26, down:26, dest:15 },
-      { lv:13, title:"연예기획사 의장", work:"월드투어 개최", auto:2200000, click:1850000, cost:18500000, succ:30, main:25, down:27, dest:18 },
-      { lv:14, title:"재벌 그룹 부회장", work:"M&A 협상", auto:5000000, click:4000000, cost:43000000, succ:27, main:25, down:26, dest:22 },
-      { lv:15, title:"금융 황제", work:"글로벌 딜", auto:11500000, click:8800000, cost:100000000, succ:24, main:24, down:27, dest:25 },
-      { lv:16, title:"화성 식민지 주주", work:"로켓 발사", auto:26000000, click:19500000, cost:240000000, succ:21, main:24, down:26, dest:29 },
-      { lv:17, title:"은하 무역 거물", work:"소행성 채굴", auto:60000000, click:44000000, cost:580000000, succ:18, main:24, down:25, dest:33 },
-      { lv:18, title:"차원 자산가", work:"시간 차익거래", auto:140000000, click:98000000, cost:1400000000, succ:15, main:24, down:24, dest:37 },
-      { lv:19, title:"은하연방 의장", work:"차원 조율", auto:330000000, click:220000000, cost:3400000000, succ:13, main:24, down:22, dest:41 },
-      { lv:20, title:"다중우주 창조주", work:"우주 창조", auto:800000000, click:500000000, cost:8500000000, succ:11, main:23, down:21, dest:45 },
+      { lv:0, title:"흙수저 백수", work:"폐지 줍기", auto:60, click:160, cost:500, succ:100, main:0, down:0, dest:0 },
+      { lv:1, title:"편의점 알바", work:"바코드 찍기", auto:150, click:320, cost:1100, succ:92, main:8, down:0, dest:0 },
+      { lv:2, title:"배달 라이더", work:"할증 배달", auto:320, click:640, cost:2400, succ:85, main:15, down:0, dest:0 },
+      { lv:3, title:"중소기업 신입", work:"야근 수당", auto:700, click:1300, cost:5500, succ:78, main:16, down:6, dest:0 },
+      { lv:4, title:"대기업 공채", work:"보고서 결재", auto:1500, click:2600, cost:12000, succ:72, main:18, down:10, dest:0 },
+      { lv:5, title:"억대 연봉 과장", work:"프로젝트 수주", auto:3300, click:5200, cost:27000, succ:66, main:20, down:14, dest:0 },
+      { lv:6, title:"1타 스타 강사", work:"현강 특강", auto:7200, click:10500, cost:60000, succ:60, main:22, down:18, dest:0 },
+      { lv:7, title:"메가 인플루언서", work:"라이브 방송", auto:16000, click:21500, cost:135000, succ:54, main:24, down:22, dest:0 },
+      { lv:8, title:"여의도 에이스", work:"딜 클로징", auto:36000, click:45000, cost:300000, succ:49, main:26, down:25, dest:0 },
+      { lv:9, title:"스타트업 대표", work:"투자 유치", auto:82000, click:94000, cost:680000, succ:44, main:28, down:28, dest:0 },
+      { lv:10, title:"대기업 임원", work:"이사회 결재", auto:190000, click:200000, cost:1550000, succ:40, main:28, down:24, dest:8 },
+      { lv:11, title:"헤지펀드 대표", work:"공매도 스퀴즈", auto:430000, click:420000, cost:3500000, succ:36, main:27, down:25, dest:12 },
+      { lv:12, title:"영앤리치 건물주", work:"임대 계약", auto:980000, click:890000, cost:8000000, succ:33, main:26, down:26, dest:15 },
+      { lv:13, title:"엔터 의장", work:"월드투어 개최", auto:2200000, click:1900000, cost:18500000, succ:30, main:25, down:27, dest:18 },
+      { lv:14, title:"그룹 부회장", work:"M&A 협상", auto:5000000, click:4100000, cost:43000000, succ:27, main:25, down:26, dest:22 },
+      { lv:15, title:"금융 황제", work:"글로벌 딜", auto:11500000, click:9000000, cost:100000000, succ:24, main:24, down:27, dest:25 },
+      { lv:16, title:"재벌 총수", work:"계열사 합병", auto:26000000, click:20000000, cost:240000000, succ:21, main:24, down:26, dest:29 },
+      { lv:17, title:"화성 식민지 주주", work:"로켓 발사", auto:60000000, click:45000000, cost:580000000, succ:18, main:24, down:25, dest:33 },
+      { lv:18, title:"은하 무역 거물", work:"소행성 채굴", auto:140000000, click:100000000, cost:1400000000, succ:15, main:24, down:24, dest:37 },
+      { lv:19, title:"차원 의장", work:"시간 차익거래", auto:330000000, click:225000000, cost:3400000000, succ:13, main:24, down:22, dest:41 },
+      { lv:20, title:"다중우주 창조주", work:"우주 창조", auto:800000000, click:510000000, cost:8500000000, succ:11, main:23, down:21, dest:45 },
     ];
     function getStage(lv) {
       if (lv < STAGES.length) return STAGES[lv];
@@ -743,22 +715,39 @@
       return {
         lv, title:`초월신 [제${ex}격]`, work:"차원 권능",
         auto: Math.floor(800000000 * Math.pow(2.15, ex)),
-        click: Math.floor(500000000 * Math.pow(2.05, ex)),
+        click: Math.floor(510000000 * Math.pow(2.05, ex)),
         cost: Math.floor(8500000000 * Math.pow(2.25, ex)),
         succ: Math.max(4, 11 - Math.floor(ex / 2)), main:23, down:21, dest: Math.min(52, 45 + Math.floor(ex / 2))
       };
     }
 
+    const TIERS = [
+      { id:0, range:"+0 ~ +3", name:"흙수저 백수", bgLabel:"반지하 방", minLv:0 },
+      { id:1, range:"+4 ~ +7", name:"알바/배달 전사", bgLabel:"야간 편의점", minLv:4 },
+      { id:2, range:"+8 ~ +11", name:"여의도 직장인", bgLabel:"여의도 오피스", minLv:8 },
+      { id:3, range:"+12 ~ +15", name:"영앤리치 건물주", bgLabel:"한강 펜트하우스", minLv:12 },
+      { id:4, range:"+16 ~ +19", name:"재벌 총수", bgLabel:"강남 황금 야경", minLv:16 },
+      { id:5, range:"+20 이상", name:"다중우주 창조주", bgLabel:"우주 신전", minLv:20 },
+    ];
+    function getTierByLevel(lv) {
+      if (lv <= 3) return 0;
+      if (lv <= 7) return 1;
+      if (lv <= 11) return 2;
+      if (lv <= 15) return 3;
+      if (lv <= 19) return 4;
+      return 5;
+    }
+
     const MANAGERS = [
-      { id:'part', name:"알바 반장 김씨", emoji:"🧑‍🔧", cost:1500, auto:220, luck:0.5, desc:"+220/초 · 확률 +0.5%" },
-      { id:'sec', name:"수석 비서 이지은", emoji:"👩‍💼", cost:25000, auto:3600, luck:1.0, desc:"+3,600/초 · 확률 +1.0%" },
-      { id:'cfo', name:"천재 재무이사", emoji:"🤵", cost:450000, auto:58000, luck:1.5, desc:"+58,000/초 · 확률 +1.5%" },
+      { id:'part', name:"알바 반장 김씨", emoji:"🧑‍🔧", cost:1500, auto:240, luck:0.5, desc:"+240/초 · 확률 +0.5%" },
+      { id:'sec', name:"수석 비서 이지은", emoji:"👩‍💼", cost:25000, auto:3800, luck:1.0, desc:"+3,800/초 · 확률 +1.0%" },
+      { id:'cfo', name:"천재 재무이사", emoji:"🤵", cost:450000, auto:62000, luck:1.5, desc:"+62,000/초 · 확률 +1.5%" },
     ];
     const ESTATES = [
-      { id:'studio', name:"신림동 원룸", emoji:"🚪", cost:4000, rent:2600 },
-      { id:'officetel', name:"마곡 오피스텔", emoji:"🏢", cost:65000, rent:42000 },
-      { id:'building', name:"성수 꼬마빌딩", emoji:"🏬", cost:1200000, rent:780000 },
-      { id:'tower', name:"강남 프라임 타워", emoji:"🏙️", cost:25000000, rent:16500000 },
+      { id:'studio', name:"신림동 원룸", emoji:"🚪", cost:4000, rent:2700 },
+      { id:'officetel', name:"마곡 오피스텔", emoji:"🏢", cost:65000, rent:44000 },
+      { id:'building', name:"성수 꼬마빌딩", emoji:"🏬", cost:1200000, rent:800000 },
+      { id:'tower', name:"강남 프라임 타워", emoji:"🏙️", cost:25000000, rent:17000000 },
     ];
     const TITLES = [
       { id:'survivor', name:"불사조 멘탈", cost:5, luck:2, desc:"영구 확률 +2%" },
@@ -771,9 +760,9 @@
       { id:'pent', name:"한강뷰 펜트하우스", emoji:"🌆", cost:12000000, inc:35, luck:2, desc:"수익 +35%, 확률 +2%" },
     ];
     const MARKETS = [
-      { icon:"🌤️", name:"평온한 시장", desc:"모든 지표 정상", inc:1, cost:1, loan:1 },
+      { icon:"🌤️", name:"평온한 시장", desc:"모든 경제 지표 정상", inc:1, cost:1, loan:1 },
       { icon:"📈", name:"금리 인상", desc:"강화 비용 +15%, 이자 2배", inc:0.95, cost:1.15, loan:2 },
-      { icon:"🚀", name:"코인 불장", desc:"모든 수익 +60%!", inc:1.6, cost:1, loan:1 },
+      { icon:"🚀", name:"코인 불장", desc:"모든 수익 +60% 폭등!", inc:1.6, cost:1, loan:1 },
       { icon:"🌧️", name:"경기 침체", desc:"모든 수익 -25%", inc:0.75, cost:0.95, loan:1.2 },
       { icon:"🕵️", name:"세무조사", desc:"강화 비용 +20%, 수익 -15%", inc:0.85, cost:1.2, loan:1 },
       { icon:"🎁", name:"정부 지원금", desc:"강화 비용 -20%, 수익 +20%", inc:1.2, cost:0.8, loan:0.5 },
@@ -798,10 +787,251 @@
       { id:'a12', name:"첫 환생", emoji:"♻️", desc:"환생 1회 완료", rw:{inc:10, luck:1}, ck:s=>s.stats.prestiges>=1 },
     ];
 
-    /* ================= 상태 & 세이브 ================= */
-    const PREFIX = 'lifeEnhanceV3_slot_';
+    const LIFE_EVENTS = [
+      {
+        emoji:"🪙", title:"친구의 급등 코인 추천",
+        desc:"대학 동기에게서 '지금 안 타면 평생 후회한다'는 밈코인 정보가 왔습니다. 어떻게 할까요?",
+        choices: [
+          { label:"보유 자금 30% 과감히 투자 (50% 확률 2.5배)", run: () => {
+              const bet = Math.floor(state.money * 0.3);
+              if (bet < 100) return "자금이 부족해 투자하지 못했습니다.";
+              if (Math.random() < 0.5) { const w = Math.floor(bet * 1.5); addMoney(w, true); return `🚀 떡상 성공! +${fmt(w)} 순수익!`; }
+              else { spendMoney(bet); return `📉 상장 폐지... -${fmt(bet)} 손실!`; }
+          }},
+          { label:"가볍게 치킨값만 (행운 부적 +1 획득)", run: () => { state.luck += 1; return "🍀 소소하게 즐기고 행운 부적 +1 획득!"; }},
+          { label:"무시하고 본업 집중 (소액 보너스)", run: () => { const b = Math.max(500, autoPerSec() * 4); addMoney(b, true); return `💼 성실 보상 +${fmt(b)} 획득!`; }}
+        ]
+      },
+      {
+        emoji:"🎟️", title:"길에서 주운 로또 복권",
+        desc:"비 오는 날 횡단보도에서 젖은 로또 용지를 발견했습니다. 추첨일이 바로 오늘입니다!",
+        choices: [
+          { label:"당첨 확인해보기 (대박 or 꽝)", run: () => {
+              if (Math.random() < 0.35) { const w = Math.max(3000, enhCost() * 2); addMoney(w, true); return `🎉 3등 당첨!! +${fmt(w)} 획득!`; }
+              else { state.shards += 2; state.stats.totalShards += 2; return "😅 아쉽게 꽝! 대신 흑역사 조각 +2개 획득."; }
+          }},
+          { label:"경찰서에 분실물 신고 (선행 보상)", run: () => { state.protect += 1; return "🛡️ 정직한 시민상! 멘탈 보호권 +1개 획득!"; }}
+        ]
+      },
+      {
+        emoji:"🕵️", title:"갑작스러운 세무조사 통보",
+        desc:"최근 자산이 급격히 불어나며 국세청에서 자료 소명을 요청했습니다.",
+        choices: [
+          { label:"최고급 세무사 선임 (자금 10% 지출, 안전)", run: () => { const c = Math.floor(state.money * 0.1); spendMoney(c); return `✅ 깔끔하게 소명 완료! (-${fmt(c)})`; }},
+          { label:"직접 영수증 소명 (60% 환급 / 40% 추징)", run: () => {
+              if (Math.random() < 0.6) { const w = Math.max(1500, Math.floor(state.money * 0.12)); addMoney(w, true); return `💰 오히려 세금 환급! +${fmt(w)}!`; }
+              else { const f = Math.floor(state.money * 0.2); spendMoney(f); return `💸 가산세 추징... -${fmt(f)}`; }
+          }}
+        ]
+      },
+      {
+        emoji:"📹", title:"유튜브 쇼츠 떡상 기회",
+        desc:"내 인생 강화 도전기가 커뮤니티에서 화제가 되어 방송 출연 섭외가 왔습니다!",
+        choices: [
+          { label:"화끈하게 출연 (수익 15초치 즉시 정산)", run: () => { const w = Math.max(2000, autoPerSec() * 15); addMoney(w, true); return `🔥 조회수 300만! 광고 수익 +${fmt(w)}!`; }},
+          { label:"신비주의 유지 (행운 부적 +2)", run: () => { state.luck += 2; return "😎 신비주의 버프! 행운 부적 +2개 획득!"; }}
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       2. 6단계 배경 & 6단계 캐릭터 & 4단계 망치 인라인 SVG 빌더
+       ========================================================================= */
+    function getBgSvg(tier) {
+      if (tier === 0) {
+        return `<svg class="w-full h-full" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+          <defs><linearGradient id="bg0" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1f2924"/><stop offset="100%" stop-color="#2c2a21"/></linearGradient></defs>
+          <rect width="800" height="500" fill="url(#bg0)"/>
+          <path d="M90 70 L130 120 L110 170" stroke="#111815" stroke-width="4" fill="none" opacity="0.6"/>
+          <rect x="46" y="70" width="150" height="120" fill="#1e293b" stroke="#475569" stroke-width="8"/>
+          <line x1="121" y1="70" x2="121" y2="190" stroke="#475569" stroke-width="6"/>
+          <line x1="46" y1="130" x2="196" y2="130" stroke="#475569" stroke-width="6"/>
+          <line x1="400" y1="0" x2="400" y2="75" stroke="#0f172a" stroke-width="4"/>
+          <ellipse cx="400" cy="86" rx="16" ry="20" fill="#fef08a"/>
+          <circle cx="400" cy="92" r="75" fill="#fde047" opacity="0.16"/>
+          <rect y="365" width="800" height="135" fill="#231f18"/>
+        </svg>`;
+      }
+      if (tier === 1) {
+        return `<svg class="w-full h-full" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+          <defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/></linearGradient></defs>
+          <rect width="800" height="500" fill="url(#bg1)"/>
+          <rect x="60" y="65" width="290" height="52" rx="10" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="4"/>
+          <rect x="60" y="102" width="290" height="14" fill="#22c55e"/>
+          <text x="205" y="96" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="900">24H MINI MART</text>
+          <rect x="480" y="120" width="260" height="240" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="3" opacity="0.7"/>
+          <circle cx="660" cy="70" r="34" fill="#fef08a" opacity="0.85"/>
+          <rect y="365" width="800" height="135" fill="#0b1120"/>
+        </svg>`;
+      }
+      if (tier === 2) {
+        return `<svg class="w-full h-full" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+          <defs><linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs>
+          <rect width="800" height="500" fill="url(#bg2)"/>
+          <g fill="#0b132b" stroke="#60a5fa" stroke-width="1.5" opacity="0.9">
+            <rect x="40" y="110" width="90" height="260"/><rect x="150" y="70" width="110" height="300"/>
+            <rect x="520" y="90" width="100" height="280"/><rect x="640" y="50" width="120" height="320"/>
+          </g>
+          <g fill="#93c5fd" opacity="0.65">
+            <rect x="170" y="95" width="14" height="14"/><rect x="200" y="95" width="14" height="14"/>
+            <rect x="170" y="125" width="14" height="14"/><rect x="200" y="125" width="14" height="14"/>
+            <rect x="665" y="80" width="16" height="16"/><rect x="705" y="80" width="16" height="16"/>
+          </g>
+          <rect y="365" width="800" height="135" fill="#0f172a"/>
+        </svg>`;
+      }
+      if (tier === 3) {
+        return `<svg class="w-full h-full" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+          <defs><linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#312e81"/><stop offset="55%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#09090b"/></linearGradient></defs>
+          <rect width="800" height="500" fill="url(#bg3)"/>
+          <path d="M0 320 Q400 280 800 320 L800 390 L0 390 Z" fill="#0c4a6e" opacity="0.65"/>
+          <path d="M80 315 Q240 220 400 315 Q560 220 720 315" fill="none" stroke="#fde047" stroke-width="4" opacity="0.8"/>
+          <circle cx="670" cy="80" r="38" fill="#fef3c7" opacity="0.9"/>
+          <rect y="365" width="800" height="135" fill="#111827"/>
+        </svg>`;
+      }
+      if (tier === 4) {
+        return `<svg class="w-full h-full" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+          <defs><linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#78350f"/><stop offset="50%" stop-color="#1c1917"/><stop offset="100%" stop-color="#09090b"/></linearGradient></defs>
+          <rect width="800" height="500" fill="url(#bg4)"/>
+          <g fill="#0c0a09" stroke="#f59e0b" stroke-width="2">
+            <rect x="35" y="100" width="95" height="270"/><rect x="150" y="60" width="110" height="310"/>
+            <rect x="540" y="80" width="100" height="290"/><rect x="660" y="45" width="110" height="325"/>
+          </g>
+          <g fill="#fde047" opacity="0.8">
+            <rect x="172" y="85" width="14" height="14"/><rect x="202" y="85" width="14" height="14"/>
+            <rect x="682" y="75" width="16" height="16"/><rect x="716" y="75" width="16" height="16"/>
+          </g>
+          <rect y="365" width="800" height="135" fill="#1c1917"/>
+        </svg>`;
+      }
+      // Tier 5: 다중우주 신전
+      return `<svg class="w-full h-full" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice">
+        <defs><radialGradient id="bg5" cx="50%" cy="35%" r="65%"><stop offset="0%" stop-color="#7e22ce"/><stop offset="50%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#030712"/></radialGradient></defs>
+        <rect width="800" height="500" fill="url(#bg5)"/>
+        <circle cx="400" cy="180" r="145" fill="none" stroke="#fde047" stroke-width="3" stroke-dasharray="12 8" opacity="0.55"/>
+        <circle cx="400" cy="180" r="195" fill="none" stroke="#38bdf8" stroke-width="2" opacity="0.4"/>
+        <polyline points="120,0 160,120 135,135 190,260" fill="none" stroke="#fef08a" stroke-width="4" opacity="0.7"/>
+        <polyline points="680,0 640,125 665,140 610,265" fill="none" stroke="#fef08a" stroke-width="4" opacity="0.7"/>
+        <circle cx="140" cy="70" r="3" fill="#fff"/><circle cx="660" cy="60" r="3" fill="#fde047"/><circle cx="520" cy="100" r="2.5" fill="#93c5fd"/>
+        <rect y="365" width="800" height="135" fill="#090d16" opacity="0.8"/>
+      </svg>`;
+    }
+
+    function getCharSvg(tier) {
+      // 공통 표정 레이어 (idle / tense / cheer / despair)
+      const faceLayers = `
+        <g class="face-idle">
+          <circle cx="78" cy="74" r="4" fill="#0f172a"/><circle cx="102" cy="74" r="4" fill="#0f172a"/>
+          <path d="M82 88 Q90 93 98 88" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </g>
+        <g class="face-tense">
+          <circle cx="78" cy="74" r="5" fill="#fff" stroke="#0f172a" stroke-width="2"/><circle cx="78" cy="74" r="2" fill="#0f172a"/>
+          <circle cx="102" cy="74" r="5" fill="#fff" stroke="#0f172a" stroke-width="2"/><circle cx="102" cy="74" r="2" fill="#0f172a"/>
+          <path d="M80 90 Q90 83 100 90" stroke="#0f172a" stroke-width="3" fill="none"/>
+          <path d="M118 58 Q125 70 118 76 Q111 70 118 58 Z" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+        </g>
+        <g class="face-cheer">
+          <path d="M72 74 Q78 66 84 74" stroke="#0f172a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <path d="M96 74 Q102 66 108 74" stroke="#0f172a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <path d="M79 85 Q90 98 101 85 Z" fill="#ef4444" stroke="#0f172a" stroke-width="2.5"/>
+          <text x="122" y="55" font-size="18">✨</text>
+        </g>
+        <g class="face-despair">
+          <line x1="72" y1="70" x2="84" y2="78" stroke="#0f172a" stroke-width="3.5"/>
+          <line x1="108" y1="70" x2="96" y2="78" stroke="#0f172a" stroke-width="3.5"/>
+          <path d="M80 92 Q90 82 100 92" stroke="#0f172a" stroke-width="3" fill="none"/>
+          <rect x="74" y="79" width="5" height="22" rx="2" fill="#60a5fa"/>
+          <rect x="101" y="79" width="5" height="22" rx="2" fill="#60a5fa"/>
+        </g>
+      `;
+
+      let outfit = '', hair = '', prop = '', extra = '';
+      if (tier === 0) {
+        outfit = `<path d="M48 118 Q90 100 132 118 L142 184 L38 184 Z" fill="#2f855a" stroke="#0f172a" stroke-width="4"/>
+                  <line x1="90" y1="112" x2="90" y2="184" stroke="#fff" stroke-width="3"/>`;
+        hair = `<path d="M58 68 Q62 34 90 36 Q122 36 122 68 L112 56 L100 64 L90 52 L78 64 L66 56 Z" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>`;
+        prop = `<polygon points="68,144 112,144 106,178 74,178" fill="#f8fafc" stroke="#0f172a" stroke-width="3"/>
+                <rect x="69" y="144" width="42" height="9" fill="#ef4444"/>
+                <text x="128" y="155" font-size="24">🥄</text>`;
+      } else if (tier === 1) {
+        outfit = `<path d="M48 118 Q90 102 132 118 L140 184 L40 184 Z" fill="#0284c7" stroke="#0f172a" stroke-width="4"/>
+                  <rect x="66" y="120" width="48" height="64" fill="#22c55e" stroke="#0f172a" stroke-width="3"/>`;
+        hair = `<path d="M56 64 Q90 24 124 64 Z" fill="#f59e0b" stroke="#0f172a" stroke-width="4"/>
+                <rect x="54" y="58" width="72" height="10" rx="4" fill="#0f172a"/>`;
+        prop = `<text x="126" y="156" font-size="26">🛵</text>`;
+      } else if (tier === 2) {
+        outfit = `<path d="M46 118 Q90 102 134 118 L142 184 L38 184 Z" fill="#1e3a8a" stroke="#0f172a" stroke-width="4"/>
+                  <polygon points="90,114 80,152 90,166 100,152" fill="#ef4444"/>
+                  <rect x="104" y="136" width="16" height="22" rx="2" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>`;
+        hair = `<path d="M58 66 Q64 34 94 34 Q122 36 122 66 Q104 48 90 52 Q74 48 58 66 Z" fill="#0f172a"/>`;
+        prop = `<text x="126" y="156" font-size="26">☕</text><text x="26" y="158" font-size="24">💻</text>`;
+      } else if (tier === 3) {
+        outfit = `<path d="M42 116 Q90 98 138 116 L146 184 L34 184 Z" fill="#b45309" stroke="#0f172a" stroke-width="4"/>
+                  <path d="M68 114 L90 156 L112 114" fill="#0f172a"/>`;
+        hair = `<path d="M58 64 Q62 32 94 32 Q122 34 122 64 Q104 46 90 50 Q74 46 58 64 Z" fill="#1e293b"/>
+                <rect x="65" y="65" width="22" height="13" rx="3" fill="#020617" stroke="#fbbf24" stroke-width="2"/>
+                <rect x="93" y="65" width="22" height="13" rx="3" fill="#020617" stroke="#fbbf24" stroke-width="2"/>`;
+        prop = `<text x="126" y="154" font-size="26">🔑</text><text x="24" y="154" font-size="24">🏢</text>`;
+      } else if (tier === 4) {
+        extra = `<path d="M36 112 L14 186 L166 186 L144 112 Z" fill="#f59e0b" stroke="#451a03" stroke-width="4"/>`;
+        outfit = `<path d="M48 116 Q90 100 132 116 L138 184 L42 184 Z" fill="#0f172a" stroke="#fde047" stroke-width="3"/>
+                  <polygon points="90,114 78,150 90,164 102,150" fill="#fde047"/>`;
+        hair = `<path d="M58 64 Q62 32 94 32 Q122 34 122 64 Q104 46 90 50 Q74 46 58 64 Z" fill="#1e293b"/>
+                <polygon points="66,42 74,18 90,34 106,18 114,42" fill="#fde047" stroke="#78350f" stroke-width="3"/>`;
+        prop = `<text x="126" y="154" font-size="26">💵</text><text x="22" y="154" font-size="26">🥇</text>`;
+      } else {
+        extra = `<circle cx="90" cy="96" r="76" fill="none" stroke="#fde047" stroke-width="3" opacity="0.65"/>
+                 <path d="M44 118 Q6 78 24 148 Q46 152 54 134 Z" fill="#fef08a" stroke="#b45309" stroke-width="3"/>
+                 <path d="M136 118 Q174 78 156 148 Q134 152 126 134 Z" fill="#fef08a" stroke="#b45309" stroke-width="3"/>`;
+        outfit = `<path d="M46 116 Q90 98 134 116 L142 184 L38 184 Z" fill="#4c1d95" stroke="#fde047" stroke-width="4"/>
+                  <polygon points="90,114 76,154 90,170 104,154" fill="#38bdf8"/>`;
+        hair = `<path d="M58 64 Q64 30 90 30 Q118 30 122 64 Q104 46 90 50 Q74 46 58 64 Z" fill="#fef08a" stroke="#b45309" stroke-width="2"/>`;
+        prop = `<text x="128" y="146" font-size="28">🌌</text><text x="22" y="146" font-size="26">⚡</text>`;
+      }
+
+      return `<svg class="w-full h-full drop-shadow-[0_10px_18px_rgba(0,0,0,0.85)]" viewBox="0 0 180 195">
+        ${extra}
+        ${outfit}
+        <circle cx="90" cy="74" r="30" fill="#fcd5b5" stroke="#0f172a" stroke-width="4"/>
+        ${faceLayers}
+        ${hair}
+        ${prop}
+      </svg>`;
+    }
+
+    function getHammerSvg(lv) {
+      let headFill = '#92400e', headHi = '#d97706', label = '나무 망치', fx = '';
+      if (lv >= 16) {
+        headFill = '#38bdf8'; headHi = '#e0f2fe'; label = '번개 해머';
+        fx = `<polyline points="20,20 45,38 30,52 55,68" fill="none" stroke="#fef08a" stroke-width="4"/>
+              <polyline points="160,24 135,44 148,58 124,74" fill="none" stroke="#fef08a" stroke-width="4"/>`;
+      } else if (lv >= 10) {
+        headFill = '#f59e0b'; headHi = '#fef08a'; label = '황금 망치';
+      } else if (lv >= 4) {
+        headFill = '#64748b'; headHi = '#cbd5e1'; label = '쇠망치';
+      }
+      return {
+        label,
+        svg: `<svg class="w-full h-full drop-shadow-[0_6px_14px_rgba(0,0,0,0.75)]" viewBox="0 0 180 180">
+          ${fx}
+          <g transform="rotate(-18 90 90)">
+            <rect x="82" y="66" width="16" height="92" rx="6" fill="#78350f" stroke="#291202" stroke-width="4"/>
+            <rect x="34" y="28" width="112" height="48" rx="9" fill="${headFill}" stroke="#0f172a" stroke-width="5"/>
+            <rect x="40" y="34" width="100" height="14" rx="4" fill="${headHi}" opacity="0.72"/>
+          </g>
+        </svg>`
+      };
+    }
+
+    /* =========================================================================
+       3. 상태 & 세이브 슬롯 (3개) & JSON 백업
+       ========================================================================= */
+    const PREFIX = 'lifeEnhanceV4_slot_';
     let slot = 1, state, mode = 'normal', tab = 'econ', busy = false;
-    let mIdx = 0, mTimer = 25, rTimer = 10, combo = 0, lastClick = 0, audioCtx = null;
+    let mIdx = 0, mTimer = 25, rTimer = 10, eventTimer = 42, pendingEvent = null;
+    let combo = 0, lastClick = 0, audioCtx = null, customImgCache = {};
+    let exprTimer = null, timingRaf = null, timingPos = 0, timingDir = 1, timingIsComeback = false;
 
     const defState = () => ({
       level: 0, money: 1500, debt: 0, shards: 0, protect: 0, luck: 0,
@@ -809,11 +1039,13 @@
       managers: { part:0, sec:0, cfo:0 },
       estates: { studio:0, officetel:0, building:0, tower:0 },
       titlesOwned: [], equippedTitle: null, flexOwned: [],
-      comeback: { active:false, target:0, progress:0, reward:0 },
+      unlockedTiers: [0], equippedSkin: 'auto',
+      comeback: { active:false, reward:0 },
       prestigePts: 0, prestigeUpgs: { income:0, luck:0, start:0 },
       achievements: [],
-      stats: { maxLevel:0, attempts:0, successes:0, fails:0, destroys:0, maxSuccStreak:0, loansTaken:0, totalShards:0, prestiges:0 },
-      settings: { muted:false, volume:0.65, preset:'anvil' },
+      hof: null,
+      stats: { maxLevel:0, attempts:0, successes:0, fails:0, destroys:0, maxSuccStreak:0, loansTaken:0, totalShards:0, prestiges:0, peakMoney:1500, startTime:Date.now() },
+      settings: { dark:true, muted:false, volume:0.65, preset:'anvil', fastMode:false },
     });
 
     function loadSlot(n) {
@@ -822,29 +1054,38 @@
         const raw = localStorage.getItem(PREFIX + n);
         if (raw) {
           const p = JSON.parse(raw), d = defState();
-          state = { ...d, ...p, managers:{...d.managers,...p.managers}, estates:{...d.estates,...p.estates}, comeback:{...d.comeback,...p.comeback}, prestigeUpgs:{...d.prestigeUpgs,...p.prestigeUpgs}, stats:{...d.stats,...p.stats}, settings:{...d.settings,...p.settings} };
+          state = {
+            ...d, ...p,
+            managers:{...d.managers,...p.managers},
+            estates:{...d.estates,...p.estates},
+            comeback:{...d.comeback,...p.comeback},
+            prestigeUpgs:{...d.prestigeUpgs,...p.prestigeUpgs},
+            stats:{...d.stats,...p.stats},
+            settings:{...d.settings,...p.settings}
+          };
         } else state = defState();
       } catch { state = defState(); }
       document.getElementById('slotBadge').textContent = `슬롯 ${n}`;
       document.getElementById('volSlider').value = Math.round(state.settings.volume * 100);
-      updateSoundUI(); renderAll();
-      addLog(`📂 슬롯 ${n} 로드 완료! 행운을 빕니다.`, 'info');
+      applyTheme();
+      updateSoundUI();
+      updateFastBtn();
+      renderAll();
+      addLog(`📂 슬롯 ${n} 로드 완료!`, 'info');
     }
 
-    function saveGame(manual = false) {
-      localStorage.setItem(PREFIX + slot, JSON.stringify(state));
-      const t = new Date().toLocaleTimeString('ko-KR', { hour12:false });
-      document.getElementById('saveStatus').textContent = `${manual?'수동':'자동'} 저장 완료 (${t}) · 슬롯 ${slot}`;
+    function saveGame() {
+      try { localStorage.setItem(PREFIX + slot, JSON.stringify(state)); } catch {}
       if (tab === 'save') renderSlots();
     }
 
     function exportJSON() {
-      saveGame(true);
+      saveGame();
       const blob = new Blob([JSON.stringify(state, null, 2)], { type:'application/json' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = `life_enhance_v3_slot${slot}.json`; a.click();
+      const a = document.createElement('a'); a.href = url; a.download = `life_enhance_v4_slot${slot}.json`; a.click();
       URL.revokeObjectURL(url);
-      toast('📦 JSON 백업 완료', `슬롯 ${slot} 저장 완료`);
+      toast('📦 JSON 백업 완료', `슬롯 ${slot} 저장 파일 다운로드`);
     }
 
     function importJSON(e) {
@@ -856,21 +1097,35 @@
           if (typeof p.level !== 'number') throw new Error();
           localStorage.setItem(PREFIX + slot, JSON.stringify(p));
           loadSlot(slot);
-          toast('✅ 복원 성공', `슬롯 ${slot} 불러오기 완료`);
+          toast('✅ 복원 성공', `슬롯 ${slot} 데이터를 불러왔습니다.`);
         } catch { toast('❌ 실패', '올바른 JSON 파일이 아닙니다.'); }
       };
       r.readAsText(f); e.target.value = '';
     }
 
-    /* ================= Web Audio 사운드 ================= */
-    function initAudio() {
-      if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); }
-      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    /* =========================================================================
+       4. Web Audio API 합성 사운드 (모바일 첫 터치 잠금 해제 포함)
+       ========================================================================= */
+    function unlockAudio() {
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+          const buf = audioCtx.createBuffer(1, 1, 22050);
+          const src = audioCtx.createBufferSource();
+          src.buffer = buf; src.connect(audioCtx.destination); src.start(0);
+        }
+      } catch {}
     }
-    function playSfx(type) {
+    ['touchstart', 'pointerdown', 'click'].forEach(ev => window.addEventListener(ev, unlockAudio, { once:true, passive:true }));
+
+    function playSfx(type, lv = 0) {
       if (state.settings.muted || state.settings.volume <= 0) return;
       try {
-        initAudio(); if (!audioCtx) return;
+        unlockAudio(); if (!audioCtx) return;
         const now = audioCtx.currentTime, v = state.settings.volume, pr = state.settings.preset;
         const tone = (f1, f2, dur, w='triangle', gs=0.2, dl=0) => {
           const o = audioCtx.createOscillator(), g = audioCtx.createGain();
@@ -881,18 +1136,39 @@
           o.connect(g); g.connect(audioCtx.destination);
           o.start(now + dl); o.stop(now + dl + dur + 0.02);
         };
-        if (type==='click') tone(780,1220,0.07,'sine',0.14);
-        else if (type==='buy') { tone(540,820,0.07,'triangle',0.15); tone(820,1080,0.09,'sine',0.14,0.06); }
-        else if (type==='hammer') {
-          if (pr==='clay') tone(220,90,0.14,'sine',0.26);
-          else if (pr==='iron') { tone(155,60,0.28,'sawtooth',0.28); tone(900,300,0.18,'square',0.14); }
-          else { tone(310,108,0.18,'triangle',0.24); tone(1200,410,0.14,'square',0.12); }
-        } else if (type==='success') [523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,f*1.03,0.3,'triangle',0.2,i*0.06));
-        else if (type==='maintain') tone(380,340,0.2,'sine',0.14);
-        else if (type==='downgrade') tone(360,180,0.3,'sawtooth',0.16);
-        else if (type==='destroy') { tone(185,50,0.68,'sawtooth',0.28); tone(112,42,0.55,'square',0.16,0.08); }
+
+        if (type === 'cash') {
+          // 지폐 바스락 + 경쾌한 코인
+          tone(920, 1480, 0.06, 'sine', 0.13);
+          tone(1320, 1860, 0.07, 'triangle', 0.09, 0.04);
+        } else if (type === 'heartbeat') {
+          tone(78, 46, 0.14, 'sine', 0.34, 0);
+          tone(70, 44, 0.12, 'sine', 0.28, 0.22);
+          tone(86, 48, 0.14, 'sine', 0.36, 0.62);
+          tone(76, 44, 0.12, 'sine', 0.30, 0.84);
+        } else if (type === 'buy') {
+          tone(540, 820, 0.07, 'triangle', 0.15);
+          tone(820, 1080, 0.09, 'sine', 0.14, 0.06);
+        } else if (type === 'hammer') {
+          if (pr === 'clay') tone(220, 90, 0.14, 'sine', 0.26);
+          else if (pr === 'iron') { tone(155, 60, 0.28, 'sawtooth', 0.28); tone(900, 300, 0.18, 'square', 0.14); }
+          else { tone(310, 108, 0.18, 'triangle', 0.24); tone(1200, 410, 0.14, 'square', 0.12); }
+        } else if (type === 'success') {
+          const notes = lv >= 15 ? [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98] : [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((f, i) => tone(f, f * 1.02, 0.32, 'triangle', 0.19, i * 0.06));
+        } else if (type === 'maintain') {
+          tone(380, 340, 0.2, 'sine', 0.14);
+        } else if (type === 'downgrade') {
+          tone(360, 200, 0.26, 'sawtooth', 0.16);
+        } else if (type === 'destroy') {
+          // 코믹 하강 트롬본 (빠-밤-빠-바아암~)
+          tone(311, 293, 0.2, 'sawtooth', 0.22, 0);
+          tone(277, 261, 0.2, 'sawtooth', 0.22, 0.22);
+          tone(246, 110, 0.55, 'sawtooth', 0.26, 0.44);
+        }
       } catch {}
     }
+
     function toggleMute() { state.settings.muted = !state.settings.muted; updateSoundUI(); saveGame(); }
     function setVol(v) { state.settings.volume = v / 100; updateSoundUI(); saveGame(); }
     function setPreset(p) { state.settings.preset = p; updateSoundUI(); playSfx('hammer'); saveGame(); }
@@ -903,23 +1179,33 @@
       document.getElementById('uiVol').textContent = Math.round(state.settings.volume * 100) + '%';
       ['clay','anvil','iron'].forEach(k => {
         const el = document.getElementById('pr' + k[0].toUpperCase() + k.slice(1));
-        el.className = `py-1.5 rounded-lg border font-bold text-xs ${state.settings.preset===k?'bg-amber-400 text-slate-950 border-amber-300':'bg-slate-800 border-slate-600'}`;
+        el.className = `py-1.5 rounded-lg border font-bold text-xs ${state.settings.preset===k?'bg-amber-400 text-slate-950 border-amber-300':'bg-slate-800 text-white border-slate-600'}`;
       });
     }
 
-    /* ================= 파티클 (금화/지폐/불꽃) ================= */
+    function toggleTheme() { state.settings.dark = !state.settings.dark; applyTheme(); saveGame(); }
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', state.settings.dark);
+      document.getElementById('btnTheme').textContent = state.settings.dark ? '☀️' : '🌙';
+    }
+    function toggleFastMode() { state.settings.fastMode = !state.settings.fastMode; updateFastBtn(); saveGame(); }
+    function updateFastBtn() {
+      const el = document.getElementById('btnFastMode');
+      el.textContent = state.settings.fastMode ? '⚡텐션 OFF' : '⚡텐션 ON';
+    }
+
+    /* =========================================================================
+       5. 파티클 & 연출 유틸
+       ========================================================================= */
     const cv = document.getElementById('fxCanvas'), cx = cv.getContext('2d');
     let pts = [];
     const rs = () => { cv.width = innerWidth; cv.height = innerHeight; };
     addEventListener('resize', rs); rs();
 
     function spawnBurst(x, y, kind = 'gold', count = 52) {
-      const palettes = {
-        gold: ['#fef08a','#fbbf24','#f59e0b','#34d399','#38bdf8'],
-        fail: ['#f43f5e','#be123c','#475569','#94a3b8'],
-        shield: ['#60a5fa','#bfdbfe','#ffffff']
-      };
-      const pal = palettes[kind] || palettes.gold;
+      const pal = kind === 'gold' ? ['#fef08a','#fbbf24','#f59e0b','#34d399','#38bdf8']
+        : kind === 'shield' ? ['#60a5fa','#bfdbfe','#ffffff']
+        : ['#f43f5e','#be123c','#475569','#94a3b8'];
       for (let i=0;i<count;i++) {
         const a = Math.random()*Math.PI*2, sp = (Math.random()*0.75+0.25)*14;
         pts.push({
@@ -937,22 +1223,31 @@
         if (p.a<=0) { pts.splice(i,1); continue; }
         cx.save(); cx.globalAlpha=p.a; cx.translate(p.x,p.y); cx.rotate(p.r*Math.PI/180);
         cx.fillStyle=p.c;
-        if (p.coin) { cx.beginPath(); cx.arc(0,0,p.s*0.65,0,Math.PI*2); cx.fill(); cx.strokeStyle='#92400e'; cx.lineWidth=1.5; cx.stroke(); }
+        if (p.coin) { cx.beginPath(); cx.arc(0,0,p.s*0.65,0,Math.PI*2); cx.fill(); }
         else cx.fillRect(-p.s/2,-p.s/3,p.s,p.s*0.66);
         cx.restore();
       }
       requestAnimationFrame(anim);
     })();
 
+    function setExpression(expr, durationMs = 0) {
+      const w = document.getElementById('charMotionWrap');
+      w.classList.remove('expr-idle','expr-tense','expr-cheer','expr-despair');
+      w.classList.add('expr-' + expr);
+      if (exprTimer) clearTimeout(exprTimer);
+      if (durationMs > 0) {
+        exprTimer = setTimeout(() => setExpression('idle'), durationMs);
+      }
+    }
+    function previewExpression(expr) { setExpression(expr, 1800); }
+
     function showStamp(type, title, sub) {
       const box = document.getElementById('stampContainer');
       const el = document.createElement('div');
       el.className = `comic-stamp px-4 py-2 rounded-2xl border-4 shadow-2xl text-center whitespace-nowrap ${
-        type==='success'
-          ? 'bg-gradient-to-b from-cyan-300 via-sky-500 to-blue-700 border-yellow-200 text-white'
-          : type==='protect'
-          ? 'bg-gradient-to-b from-blue-300 to-blue-700 border-white text-white'
-          : 'bg-gradient-to-b from-rose-500 to-red-900 border-white text-white'
+        type==='success' ? 'bg-gradient-to-b from-cyan-300 via-sky-500 to-blue-700 border-yellow-200 text-white'
+        : type==='protect' ? 'bg-gradient-to-b from-blue-300 to-blue-700 border-white text-white'
+        : 'bg-gradient-to-b from-rose-500 to-red-900 border-white text-white'
       }`;
       el.innerHTML = `<div class="text-[11px] font-bold text-yellow-200 leading-none">${sub}</div><div class="font-comic text-2xl sm:text-3xl comic-stroke leading-tight">${title}</div>`;
       box.appendChild(el);
@@ -961,12 +1256,9 @@
 
     function spawnShockRing() {
       const c = document.getElementById('shockContainer');
-      const r = document.createElement('div');
-      r.className = 'shock-ring';
-      c.appendChild(r);
-      setTimeout(()=>r.remove(), 580);
+      const r = document.createElement('div'); r.className = 'shock-ring';
+      c.appendChild(r); setTimeout(()=>r.remove(), 580);
     }
-
     function flash(col) {
       const el = document.getElementById('flashLayer');
       el.style.backgroundColor = col; el.style.opacity = '1';
@@ -979,25 +1271,21 @@
     }
     function floatText(x, y, txt, cls='text-emerald-400') {
       const d = document.createElement('div');
-      d.className = `float-txt font-game text-lg ${cls}`;
+      d.className = `float-txt font-game text-base sm:text-lg ${cls}`;
       d.style.left = x+'px'; d.style.top = y+'px'; d.textContent = txt;
-      document.body.appendChild(d); setTimeout(()=>d.remove(), 920);
-    }
-    function showCutin(text) {
-      const w = document.getElementById('cutinWrap');
-      document.getElementById('cutinTitle').textContent = text;
-      w.classList.remove('hidden'); w.classList.add('flex');
-      setTimeout(()=>{ w.classList.add('hidden'); w.classList.remove('flex'); }, 1800);
+      document.body.appendChild(d); setTimeout(()=>d.remove(), 950);
     }
     function toast(t, d) {
       const w = document.getElementById('toastWrap');
       const el = document.createElement('div');
       el.className = 'glass-panel border-amber-400/70 rounded-xl px-3 py-2 text-xs';
-      el.innerHTML = `<div class="font-bold text-amber-300">${t}</div><div class="text-slate-200">${d}</div>`;
+      el.innerHTML = `<div class="font-bold text-amber-400">${t}</div><div class="text-slate-200 dark:text-slate-200 text-slate-700">${d}</div>`;
       w.appendChild(el); setTimeout(()=>{ el.style.opacity='0'; setTimeout(()=>el.remove(), 300); }, 3000);
     }
 
-    /* ================= 계산 & 포맷 ================= */
+    /* =========================================================================
+       6. 수치 계산 & 자금 헬퍼 (플로팅 텍스트 연동)
+       ========================================================================= */
     const fmt = n => {
       n = Math.floor(Math.max(0, n));
       if (n < 10000) return n.toLocaleString('ko-KR') + '원';
@@ -1005,6 +1293,23 @@
       while (t>0 && i<u.length) { const p=t%10000; if(p>0) r=p.toLocaleString('ko-KR')+u[i]+' '+r; t=Math.floor(t/10000); i++; }
       return r.trim()+'원';
     };
+
+    function addMoney(amt, showFloat = false, x = null, y = null) {
+      state.money += amt;
+      if (state.money > state.stats.peakMoney) state.stats.peakMoney = state.money;
+      if (showFloat && amt > 0) {
+        const rect = document.getElementById('heroStage').getBoundingClientRect();
+        floatText(x ?? (rect.left + rect.width * 0.5), y ?? (rect.top + rect.height * 0.4), `+${fmt(amt)}`, 'text-emerald-400');
+      }
+    }
+    function spendMoney(amt, showFloat = true) {
+      state.money = Math.max(0, state.money - amt);
+      if (showFloat && amt > 0) {
+        const rect = document.getElementById('btnEnhance').getBoundingClientRect();
+        floatText(rect.left + rect.width * 0.5, rect.top - 8, `-${fmt(amt)}`, 'text-rose-400');
+      }
+    }
+
     const achBonus = () => {
       let inc=0, luck=0;
       ACHS.forEach(a=>{ if(state.achievements.includes(a.id)){ inc+=a.rw.inc||0; luck+=a.rw.luck||0; }});
@@ -1031,6 +1336,7 @@
     const enhCost = () => Math.floor(getStage(state.level).cost * (mode==='safe'?2.2:mode==='allin'?1.5:1) * MARKETS[mIdx].cost);
     const loanLim = () => Math.floor(15000 * Math.pow(2.1, Math.min(20, state.stats.maxLevel)));
     const pGain = () => state.level<12 ? 0 : Math.max(1, (state.level-11)*2 + Math.floor(state.stats.maxLevel/8));
+
     function getRates() {
       const st = getStage(state.level), fev = state.failStreak*4, ch = state.luck>0?10:0, pl = passive().luck, mp = mode==='allin'?-8:0;
       const succ = Math.max(3, Math.min(100, +(st.succ+fev+ch+pl+mp).toFixed(1)));
@@ -1042,14 +1348,16 @@
       return { succ, main, down, dest, fev };
     }
 
-    /* ================= 액션 ================= */
+    /* =========================================================================
+       7. 강화 실행 (고단계 텐션 연출 + 나락 흑백 연출 + +20 엔딩)
+       ========================================================================= */
     function setMode(m) {
       mode = m;
       ['normal','safe','allin'].forEach(k=>{
         const el = document.getElementById('m'+k[0].toUpperCase()+k.slice(1));
         const act = k===m;
         const c = k==='normal'?'border-amber-400 bg-amber-500/25':k==='safe'?'border-sky-400 bg-sky-500/25':'border-rose-400 bg-rose-500/25';
-        el.className = `rounded-xl py-1.5 px-2 border-2 font-bold text-left ${act?c:'border-slate-600 bg-black/55'}`;
+        el.className = `rounded-xl py-1.5 px-2 border-2 font-bold text-left ${act?c:'border-slate-600 bg-black/60'}`;
       });
       renderHero();
     }
@@ -1058,18 +1366,9 @@
       const now = Date.now();
       combo = (now - lastClick < 1200) ? Math.min(10, combo+1) : 0;
       lastClick = now;
-      const amt = clickAmt(); state.money += amt;
-      playSfx('click');
-      floatText(e?.clientX||innerWidth/2, (e?.clientY||360)-12, `+${fmt(amt)}`, 'text-emerald-300');
-      if (state.comeback.active) {
-        state.comeback.progress += 1;
-        if (state.comeback.progress >= state.comeback.target) {
-          state.money += state.comeback.reward;
-          toast('⚡ 재기 퀘스트 완료!', `+${fmt(state.comeback.reward)} 획득`);
-          addLog(`⚡ <b>재기 퀘스트 완료!</b> ${fmt(state.comeback.reward)} 획득!`, 'success');
-          state.comeback = { active:false, target:0, progress:0, reward:0 };
-        }
-      }
+      const amt = clickAmt();
+      playSfx('cash');
+      addMoney(amt, true, e?.clientX || innerWidth*0.5, (e?.clientY || 380) - 10);
       renderHero();
     }
 
@@ -1082,19 +1381,47 @@
         floatText(r.left+r.width/2, r.top, '💸 자본금 부족!', 'text-rose-400');
         return;
       }
-      busy = true; state.money -= cost; state.stats.attempts++;
+      busy = true;
+      spendMoney(cost, true);
+      state.stats.attempts++;
       if (state.luck > 0) state.luck--;
       const rates = getRates(), prev = state.level;
+      renderHero();
 
-      const hm = document.getElementById('hammerSvg');
-      hm.classList.remove('hammer-swing'); void hm.offsetWidth; hm.classList.add('hammer-swing');
-      playSfx('hammer');
-      setTimeout(()=>spawnShockRing(), 170);
+      const useTension = prev >= 10 && !state.settings.fastMode;
+      const hm = document.getElementById('hammerWrap');
+      hm.classList.remove('hammer-charging', 'hammer-slam');
+      void hm.offsetWidth;
 
-      setTimeout(()=>{
-        resolveEnhance(rates, prev);
-        busy = false; checkAch(); saveGame(); renderAll();
-      }, 280);
+      if (useTension) {
+        // +10 이상 심장박동 텐션 연출 (~1.1초)
+        document.getElementById('tensionVignette').style.opacity = '1';
+        setExpression('tense');
+        playSfx('heartbeat');
+        hm.classList.add('hammer-charging');
+
+        setTimeout(() => {
+          document.getElementById('tensionVignette').style.opacity = '0';
+          hm.classList.remove('hammer-charging');
+          void hm.offsetWidth;
+          hm.classList.add('hammer-slam');
+          playSfx('hammer');
+          setTimeout(() => spawnShockRing(), 150);
+          setTimeout(() => {
+            resolveEnhance(rates, prev);
+            busy = false; checkAch(); saveGame(); renderAll();
+          }, 260);
+        }, 1050);
+      } else {
+        setExpression('tense');
+        hm.classList.add('hammer-slam');
+        playSfx('hammer');
+        setTimeout(() => spawnShockRing(), 140);
+        setTimeout(() => {
+          resolveEnhance(rates, prev);
+          busy = false; checkAch(); saveGame(); renderAll();
+        }, 260);
+      }
     }
 
     function resolveEnhance(rates, prev) {
@@ -1106,18 +1433,43 @@
         const jump = mode==='allin'?2:1;
         state.level += jump; state.failStreak=0; state.succStreak++; state.stats.successes++;
         if (state.succStreak > state.stats.maxSuccStreak) state.stats.maxSuccStreak = state.succStreak;
-        const best = state.level > state.stats.maxLevel; if (best) state.stats.maxLevel = state.level;
+        if (state.level > state.stats.maxLevel) state.stats.maxLevel = state.level;
+
+        const newTier = getTierByLevel(state.level);
+        if (!state.unlockedTiers.includes(newTier)) {
+          state.unlockedTiers.push(newTier);
+          toast('👕 새 스킨 해금!', `[${TIERS[newTier].name}] 외형이 스킨 도감에 추가되었습니다.`);
+        }
+
         const st = getStage(state.level);
-        playSfx('success'); flash('rgba(251,191,36,0.28)'); shake(false);
-        spawnBurst(x, y, 'gold', 64);
-        showStamp('success', '강화 성공!!', `+${state.level} ${st.title}`);
-        addLog(`🎉 <b>[+${prev} → +${state.level}]</b> 강화 성공!! <b>${st.title}</b>`, 'success');
-        if (state.level>=10 || (best && state.level%5===0)) showCutin(`👑 [+${state.level}] ${st.title} 달성!`);
+        playSfx('success', state.level);
+        flash('rgba(251,191,36,0.28)'); shake(false);
+        spawnBurst(x, y, 'gold', state.level>=15 ? 85 : 56);
+        setExpression('cheer', 1500);
+        showStamp('success', jump===2 ? '대성공 +2!!' : '강화 성공!!', `+${state.level} ${st.title}`);
+        addLog(`🎉 <b>[+${prev} → +${state.level}]</b> 강화 성공! <b>${st.title}</b>`, 'success');
+
+        // +20 최초 달성 엔딩 & 명예의 전당
+        if (state.level >= 20 && !state.hof) {
+          const elapsedMin = Math.max(1, Math.round((Date.now() - state.stats.startTime) / 60000));
+          state.hof = {
+            date: new Date().toLocaleDateString('ko-KR'),
+            attempts: state.stats.attempts,
+            successes: state.stats.successes,
+            destroys: state.stats.destroys,
+            elapsedMin,
+            peakMoney: state.stats.peakMoney,
+            prestiges: state.stats.prestiges
+          };
+          setTimeout(() => openEndingModal(), 650);
+        }
       } else {
         state.succStreak=0; state.failStreak++; state.stats.fails++;
         const sh = Math.floor(Math.random()*3)+1; state.shards+=sh; state.stats.totalShards+=sh;
+
         if (roll < rates.succ + rates.main || mode==='safe') {
           playSfx('maintain'); flash('rgba(251,191,36,0.14)');
+          setExpression('idle');
           showStamp('fail', '등급 유지!', `흑역사 조각 +${sh}`);
           addLog(`😐 <b>[+${prev}]</b> 유지 (흑역사 +${sh})`, 'info');
         } else if (roll < rates.succ + rates.main + rates.down) {
@@ -1125,48 +1477,187 @@
           state.level = Math.max(0, state.level - drop);
           playSfx('downgrade'); flash('rgba(249,115,22,0.25)'); shake(false);
           spawnBurst(x, y, 'fail', 28);
+          setExpression('despair', 1400);
           showStamp('fail', `하락 -${drop}!!`, `흑역사 조각 +${sh}`);
           addLog(`💦 <b>[+${prev} → +${state.level}]</b> 하락 실패 (흑역사 +${sh})`, 'fail');
-          if (drop>=2) startComeback(prev);
+          if (drop>=2) activateComeback(prev);
         } else {
           if (state.protect > 0) {
             state.protect--;
-            playSfx('maintain'); flash('rgba(59,130,246,0.3)'); spawnBurst(x,y,'shield',38);
+            playSfx('maintain'); flash('rgba(59,130,246,0.32)'); spawnBurst(x,y,'shield',42);
+            setExpression('cheer', 1000);
             showStamp('protect', '나락 방어!!', '멘탈 보호권 발동');
             addLog(`🛡️ <b>[+${prev}]</b> 멘탈 보호권으로 나락 방어!`, 'protect');
           } else {
+            // 나락 전용 연출: 화면 흑백 + 벼락 + 츄리닝 오열
             state.level = 0; state.stats.destroys++;
-            playSfx('destroy'); flash('rgba(225,29,72,0.42)'); shake(true); spawnBurst(x,y,'fail',72);
+            playSfx('destroy');
+            const stageEl = document.getElementById('heroStage');
+            stageEl.classList.add('abyss-grayscale');
+            flash('rgba(255,255,255,0.65)');
+            setTimeout(() => flash('rgba(225,29,72,0.45)'), 120);
+            setTimeout(() => stageEl.classList.remove('abyss-grayscale'), 1100);
+            shake(true); spawnBurst(x,y,'fail',76);
+            setExpression('despair', 2200);
             showStamp('fail', '강화 실패?! 나락!!', `흑역사 조각 +${sh}`);
             addLog(`💥 <b>[+${prev} → +0]</b> 인생 나락!! (흑역사 +${sh})`, 'destroy');
-            startComeback(prev);
+            activateComeback(prev);
           }
         }
       }
     }
 
-    function startComeback(prev) {
-      const rw = Math.max(2000, Math.floor(getStage(Math.max(1, prev)).cost * 0.6));
-      state.comeback = { active:true, target:12, progress:0, reward:rw };
-      toast('⚡ 벼락치기 재기 퀘스트!', '알바 12회 클릭 시 보너스 지급');
+    function activateComeback(prev) {
+      const rw = Math.max(3000, Math.floor(getStage(Math.max(1, prev)).cost * 0.7));
+      state.comeback = { active:true, reward:rw };
+      toast('⚡ 벼락치기 재기 퀘스트!', '타이밍 미니게임 성공 시 재기 지원금 지급!');
     }
 
+    /* =========================================================================
+       8. 타이밍 알바 / 재기 퀘스트 미니게임 & 인생 돌발 선택지 & 엔딩 모달
+       ========================================================================= */
+    function openTimingModal(isComeback) {
+      timingIsComeback = isComeback;
+      document.getElementById('timingTitle').textContent = isComeback ? '⚡ 벼락치기 재기 퀘스트!' : '🎯 타이밍 알바!';
+      document.getElementById('timingDesc').textContent = isComeback
+        ? `초록/황금 구간에 멈추면 재기 지원금 ${fmt(state.comeback.reward)} 즉시 지급!`
+        : '움직이는 바를 초록(2배) 또는 황금 중앙(3.5배)에 맞춰 멈추세요!';
+      document.getElementById('timingResult').textContent = '타이밍을 노리세요!';
+      document.getElementById('btnTimingHit').disabled = false;
+      const m = document.getElementById('timingModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+      timingPos = 0; timingDir = 1;
+      if (timingRaf) cancelAnimationFrame(timingRaf);
+      const step = () => {
+        timingPos += timingDir * 2.1;
+        if (timingPos >= 98) { timingPos = 98; timingDir = -1; }
+        if (timingPos <= 0) { timingPos = 0; timingDir = 1; }
+        document.getElementById('timingCursor').style.left = timingPos + '%';
+        timingRaf = requestAnimationFrame(step);
+      };
+      timingRaf = requestAnimationFrame(step);
+    }
+
+    function hitTimingBar() {
+      if (timingRaf) cancelAnimationFrame(timingRaf);
+      timingRaf = null;
+      document.getElementById('btnTimingHit').disabled = true;
+
+      const isGold = timingPos >= 45 && timingPos <= 55;
+      const isGreen = timingPos >= 32 && timingPos <= 68;
+      const resEl = document.getElementById('timingResult');
+
+      if (timingIsComeback) {
+        if (isGold || isGreen) {
+          const mult = isGold ? 1.5 : 1.0;
+          const rw = Math.floor(state.comeback.reward * mult);
+          playSfx('success', 10);
+          addMoney(rw, true);
+          state.comeback = { active:false, reward:0 };
+          resEl.textContent = `🎉 재기 성공! +${fmt(rw)} 획득!`;
+          addLog(`⚡ <b>재기 퀘스트 성공!</b> +${fmt(rw)} 획득`, 'success');
+        } else {
+          playSfx('maintain');
+          resEl.textContent = '😅 아깝다! 다시 도전해보세요.';
+        }
+      } else {
+        const base = clickAmt() * 4;
+        if (isGold) {
+          const rw = Math.floor(base * 3.5);
+          playSfx('success', 12); addMoney(rw, true);
+          resEl.textContent = `🌟 퍼펙트 골드! 3.5배 (+${fmt(rw)})`;
+          addLog(`🎯 타이밍 알바 퍼펙트! +${fmt(rw)}`, 'success');
+        } else if (isGreen) {
+          const rw = Math.floor(base * 2.0);
+          playSfx('cash'); addMoney(rw, true);
+          resEl.textContent = `✅ 굿 타이밍! 2배 (+${fmt(rw)})`;
+        } else {
+          const rw = Math.floor(base * 0.5);
+          playSfx('maintain'); addMoney(rw, true);
+          resEl.textContent = `😅 빗나감... 기본 수당 +${fmt(rw)}`;
+        }
+      }
+      saveGame(); renderHero();
+      setTimeout(() => { if (!timingRaf) document.getElementById('btnTimingHit').disabled = false; closeTimingModal(); }, 950);
+    }
+
+    function closeTimingModal() {
+      if (timingRaf) cancelAnimationFrame(timingRaf);
+      timingRaf = null;
+      const m = document.getElementById('timingModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function triggerRandomEvent() {
+      pendingEvent = LIFE_EVENTS[Math.floor(Math.random() * LIFE_EVENTS.length)];
+      document.getElementById('btnEventAlert').classList.remove('hidden');
+      toast('❗ 돌발 이벤트 발생!', '상단 ❗ 버튼을 눌러 선택하세요.');
+    }
+
+    function openChoiceEvent() {
+      if (!pendingEvent) return;
+      const ev = pendingEvent;
+      document.getElementById('evEmoji').textContent = ev.emoji;
+      document.getElementById('evTitle').textContent = ev.title;
+      document.getElementById('evDesc').textContent = ev.desc;
+      const wrap = document.getElementById('evChoices');
+      wrap.innerHTML = '';
+      ev.choices.forEach((ch, idx) => {
+        const b = document.createElement('button');
+        b.className = 'btn-3d w-full text-left px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-amber-400/40 text-white text-xs sm:text-sm font-bold';
+        b.textContent = `${idx + 1}. ${ch.label}`;
+        b.onclick = () => {
+          const msg = ch.run();
+          toast('🎲 선택 결과', msg);
+          addLog(`🎲 <b>${ev.title}</b>: ${msg}`, 'info');
+          pendingEvent = null;
+          document.getElementById('btnEventAlert').classList.add('hidden');
+          document.getElementById('eventModal').classList.add('hidden');
+          document.getElementById('eventModal').classList.remove('flex');
+          saveGame(); renderAll();
+        };
+        wrap.appendChild(b);
+      });
+      const m = document.getElementById('eventModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function openEndingModal() {
+      if (!state.hof) return;
+      const h = state.hof;
+      document.getElementById('endingStats').innerHTML = `
+        <div class="p-2 rounded-xl bg-black/40 border border-white/10"><div class="text-slate-400">총 강화 시도</div><div class="font-bold text-amber-300">${h.attempts}회</div></div>
+        <div class="p-2 rounded-xl bg-black/40 border border-white/10"><div class="text-slate-400">인생 나락 횟수</div><div class="font-bold text-rose-400">${h.destroys}회</div></div>
+        <div class="p-2 rounded-xl bg-black/40 border border-white/10"><div class="text-slate-400">소요 시간</div><div class="font-bold text-sky-300">${h.elapsedMin}분</div></div>
+        <div class="p-2 rounded-xl bg-black/40 border border-white/10"><div class="text-slate-400">최고 보유금</div><div class="font-bold text-emerald-400">${fmt(h.peakMoney)}</div></div>
+      `;
+      const m = document.getElementById('endingModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeEndingModal() {
+      const m = document.getElementById('endingModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    /* =========================================================================
+       9. 경제 / 상점 / 스킨 / 대출 / 환생 액션
+       ========================================================================= */
     function buyMgr(id) {
       const m = MANAGERS.find(x=>x.id===id), c = state.managers[id]||0, p = Math.floor(m.cost*Math.pow(1.65,c));
-      if (state.money < p) return; state.money -= p; state.managers[id]=c+1; playSfx('buy'); checkAch(); saveGame(); renderAll();
+      if (state.money < p) return; spendMoney(p, true); state.managers[id]=c+1; playSfx('buy'); checkAch(); saveGame(); renderAll();
     }
     function buyEst(id) {
       const e = ESTATES.find(x=>x.id===id), c = state.estates[id]||0, p = Math.floor(e.cost*Math.pow(1.75,c));
-      if (state.money < p) return; state.money -= p; state.estates[id]=c+1; playSfx('buy'); checkAch(); saveGame(); renderAll();
+      if (state.money < p) return; spendMoney(p, true); state.estates[id]=c+1; playSfx('buy'); checkAch(); saveGame(); renderAll();
     }
     function buyItem(it, cur) {
       const sc = Math.pow(1.35, Math.floor(state.stats.maxLevel/4));
       if (it==='protect') {
-        if (cur==='money') { const p=Math.floor(5000*sc); if(state.money<p)return; state.money-=p; }
+        if (cur==='money') { const p=Math.floor(5000*sc); if(state.money<p)return; spendMoney(p, true); }
         else { if(state.shards<3)return; state.shards-=3; }
         state.protect++;
       } else {
-        if (cur==='money') { const p=Math.floor(3000*sc); if(state.money<p)return; state.money-=p; }
+        if (cur==='money') { const p=Math.floor(3000*sc); if(state.money<p)return; spendMoney(p, true); }
         else { if(state.shards<2)return; state.shards-=2; }
         state.luck++;
       }
@@ -1181,15 +1672,27 @@
     function buyFlex(id) {
       if (state.flexOwned.includes(id)) return;
       const f = FLEX.find(x=>x.id===id); if (state.money<f.cost) return;
-      state.money-=f.cost; state.flexOwned.push(id); playSfx('buy'); toast(`💎 ${f.name} 획득!`, f.desc); checkAch(); saveGame(); renderAll();
+      spendMoney(f.cost, true); state.flexOwned.push(id); playSfx('buy'); toast(`💎 ${f.name} 획득!`, f.desc); checkAch(); saveGame(); renderAll();
+    }
+    function equipSkin(skinId) {
+      state.equippedSkin = skinId;
+      playSfx('buy'); saveGame(); renderAll();
+    }
+    function uploadCustomSkin(tierId, e) {
+      const f = e.target.files?.[0]; if (!f) return;
+      const url = URL.createObjectURL(f);
+      customImgCache[tierId] = url;
+      toast('🖼️ 커스텀 이미지 적용', `Tier ${tierId} 외형에 이미지가 적용되었습니다.`);
+      renderHero();
+      e.target.value = '';
     }
     function takeLoan(r) {
       const l = loanLim(), av = Math.max(0, l-state.debt), a = Math.min(av, Math.floor(l*r));
-      if (a<=0) return; state.debt+=a; state.money+=a; state.stats.loansTaken++; playSfx('buy'); addLog(`🏦 대출 ${fmt(a)} 실행`, 'info'); checkAch(); saveGame(); renderAll();
+      if (a<=0) return; state.debt+=a; addMoney(a, true); state.stats.loansTaken++; playSfx('buy'); addLog(`🏦 대출 ${fmt(a)} 실행`, 'info'); checkAch(); saveGame(); renderAll();
     }
     function repayLoan(r) {
       if (state.debt<=0) return; const w = r>=1?state.debt:Math.floor(state.debt*r), p = Math.min(state.money, w);
-      if (p<=0) return; state.money-=p; state.debt-=p; playSfx('buy'); addLog(`✅ 대출 ${fmt(p)} 상환`, 'success'); saveGame(); renderAll();
+      if (p<=0) return; spendMoney(p, true); state.debt-=p; playSfx('buy'); addLog(`✅ 대출 ${fmt(p)} 상환`, 'success'); saveGame(); renderAll();
     }
     function doPrestige() {
       const g = pGain(); if (g<=0) return;
@@ -1197,8 +1700,8 @@
         state.prestigePts+=g; state.stats.prestiges++; state.level=0;
         state.money = 1500 + state.prestigeUpgs.start*5000; state.debt=0; state.failStreak=0; state.succStreak=0;
         state.managers={part:0,sec:0,cfo:0}; state.estates={studio:0,officetel:0,building:0,tower:0};
-        state.comeback={active:false,target:0,progress:0,reward:0};
-        playSfx('success'); showCutin(`♻️ 환생 완료! +${g} PP!`); checkAch(); saveGame(); renderAll();
+        state.comeback={active:false,reward:0};
+        playSfx('success', 15); toast('♻️ 환생 완료!', `+${g} PP 획득!`); checkAch(); saveGame(); renderAll();
       });
     }
     function buyPUpg(id) {
@@ -1214,46 +1717,75 @@
       });
     }
 
-    /* ================= 렌더링 ================= */
+    /* =========================================================================
+       10. 렌더링 엔진
+       ========================================================================= */
+    let lastRenderedTier = -1, lastRenderedHammerLv = -1;
+
     function addLog(h, t='info') {
       const b = document.getElementById('logBox'), d = document.createElement('div');
-      const cls = t==='success'?'bg-emerald-500/15 border-emerald-400/30':t==='destroy'?'bg-rose-500/20 border-rose-400/40':t==='protect'?'bg-blue-500/20 border-blue-400/40':'bg-white/5 border-white/10';
+      const cls = t==='success'?'bg-emerald-500/15 border-emerald-400/30':t==='destroy'?'bg-rose-500/20 border-rose-400/40':t==='protect'?'bg-blue-500/20 border-blue-400/40':'bg-black/10 dark:bg-white/5 border-slate-500/20';
       d.className = `px-2.5 py-1 rounded-lg border ${cls}`; d.innerHTML = h;
       b.prepend(d); while (b.children.length>25) b.removeChild(b.lastChild);
     }
 
     function renderHero() {
       const st = getStage(state.level), rates = getRates(), mk = MARKETS[mIdx];
+      const activeTier = state.equippedSkin === 'auto' ? getTierByLevel(state.level) : Number(state.equippedSkin);
+
+      // 상단 3대 HUD
       document.getElementById('uiMoney').textContent = fmt(state.money);
       document.getElementById('uiAuto').textContent = `+${fmt(autoPerSec())}/초`;
-      document.getElementById('uiShards').textContent = `${state.shards}개`;
-      document.getElementById('uiDebt').textContent = fmt(state.debt);
-      document.getElementById('uiPP').textContent = `${state.prestigePts} PP`;
+      document.getElementById('uiHudStage').textContent = `+${state.level} ${st.title}`;
+      document.getElementById('uiHudSub').textContent = `흑역사 ${state.shards} · ${state.prestigePts} PP · 부채 ${fmt(state.debt)}`;
+      document.getElementById('uiHudSucc').textContent = rates.succ;
+      document.getElementById('uiHudFever').textContent = `피버 +${rates.fev}%`;
+
+      // 시장 & 임대 바
       document.getElementById('mktIcon').textContent = mk.icon;
       document.getElementById('mktName').textContent = mk.name;
       document.getElementById('mktDesc').textContent = mk.desc;
       document.getElementById('mktTimer').textContent = mTimer;
       document.getElementById('rentTimer').textContent = rTimer;
+      document.getElementById('rentBar').style.width = ((10 - rTimer) / 10 * 100) + '%';
 
-      // 배경 비율 동적 전환 (+0은 반지하 우세, 높아질수록 황금 도시가 좌측까지 잠식!)
-      const splitTop = Math.max(12, Math.min(62, 60 - state.level * 2.2));
-      const splitBot = Math.max(6, Math.min(48, 46 - state.level * 2.0));
-      document.getElementById('bgLeftPoor').style.clipPath = `polygon(0 0, ${splitTop}% 0, ${splitBot}% 100%, 0 100%)`;
-      document.getElementById('bgRightRich').style.clipPath = `polygon(${splitTop}% 0, 100% 0, 100% 100%, ${splitBot}% 100%)`;
+      // 배경 & 캐릭터 (티어 변경 시에만 DOM 교체)
+      if (lastRenderedTier !== activeTier) {
+        lastRenderedTier = activeTier;
+        document.getElementById('stageBgWrap').innerHTML = getBgSvg(activeTier);
+        document.getElementById('charSvgWrap').innerHTML = getCharSvg(activeTier);
 
-      const leftC = document.getElementById('leftCharWrap'), rightC = document.getElementById('rightCharWrap');
-      leftC.style.opacity = state.level >= 14 ? '0.45' : '1';
-      rightC.style.opacity = state.level <= 2 ? '0.7' : '1';
-      rightC.style.transform = state.level >= 14 ? 'scale(1.08)' : 'scale(1)';
+        // 외부 assets/char_N.png 또는 커스텀 업로드 이미지 시도 (없으면 SVG 자동 유지)
+        const imgEl = document.getElementById('charCustomImg');
+        const svgEl = document.getElementById('charSvgWrap');
+        imgEl.onload = () => { imgEl.classList.remove('hidden'); svgEl.classList.add('hidden'); };
+        imgEl.onerror = () => { imgEl.classList.add('hidden'); svgEl.classList.remove('hidden'); };
+        imgEl.src = customImgCache[activeTier] || `assets/char_${activeTier}.png`;
+      }
 
-      const themeName = state.level<=6?'반지하':state.level<=13?'네온 펜트하우스':state.level<=20?'황금 도시':'다중우주';
-      document.getElementById('uiRightBadgeSub').textContent = `현재 테마: ${themeName}`;
+      // 4단계 망치 진화
+      const hBucket = state.level >= 16 ? 3 : state.level >= 10 ? 2 : state.level >= 4 ? 1 : 0;
+      if (lastRenderedHammerLv !== hBucket) {
+        lastRenderedHammerLv = hBucket;
+        const hm = getHammerSvg(state.level);
+        document.getElementById('hammerWrap').innerHTML = hm.svg;
+        document.getElementById('uiHammerChip').textContent = `🔨 ${hm.label}`;
+      }
+
+      document.getElementById('uiTierChip').textContent = `Tier ${activeTier} · ${TIERS[activeTier].bgLabel}`;
       document.getElementById('uiBigLevel').textContent = `+${state.level}`;
-      document.getElementById('uiStageTitle').textContent = `[+${state.level}] ${st.title}`;
-      document.getElementById('uiHeroSucc').textContent = rates.succ;
-      const fevEl = document.getElementById('uiHeroFever');
-      fevEl.classList.toggle('hidden', rates.fev<=0);
-      fevEl.textContent = `(피버 +${rates.fev}%)`;
+      document.getElementById('uiCharCaption').textContent = `[+${state.level}] ${st.title}`;
+
+      const tChip = document.getElementById('uiTitleChip');
+      if (state.equippedTitle) {
+        const tObj = TITLES.find(x => x.id === state.equippedTitle);
+        tChip.textContent = `🏷️ ${tObj ? tObj.name : ''}`;
+        tChip.classList.remove('hidden');
+      } else tChip.classList.add('hidden');
+
+      document.getElementById('chipProt').textContent = `🛡️ ${state.protect}`;
+      document.getElementById('chipLuck').textContent = `🍀 ${state.luck}`;
+      document.getElementById('chipComeback').classList.toggle('hidden', !state.comeback.active);
 
       document.getElementById('barSucc').style.width = rates.succ+'%';
       document.getElementById('barMain').style.width = rates.main+'%';
@@ -1264,17 +1796,11 @@
       document.getElementById('pDown').textContent = rates.down+'%';
       document.getElementById('pDest').textContent = rates.dest+'%';
 
-      document.getElementById('chipProt').textContent = `🛡️${state.protect}`;
-      document.getElementById('chipLuck').textContent = `🍀${state.luck}`;
-      const cb = document.getElementById('chipComeback');
-      cb.classList.toggle('hidden', !state.comeback.active);
-      if (state.comeback.active) cb.textContent = `⚡재기 ${state.comeback.progress}/${state.comeback.target}`;
-
       const cost = enhCost();
       document.getElementById('uiCost').textContent = `비용: ${fmt(cost)}`;
       document.getElementById('btnEnhance').disabled = state.money < cost;
       document.getElementById('uiWorkName').textContent = `💼 ${st.work}`;
-      document.getElementById('uiWorkSub').textContent = `+${fmt(clickAmt())} (콤보 x${(1+Math.min(10,combo)*0.1).toFixed(1)})`;
+      document.getElementById('uiWorkSub').textContent = `+${fmt(clickAmt())}`;
 
       const sc = Math.pow(1.35, Math.floor(state.stats.maxLevel/4));
       document.getElementById('cntProt').textContent = state.protect;
@@ -1290,31 +1816,57 @@
     function renderLists() {
       document.getElementById('managerList').innerHTML = MANAGERS.map(m=>{
         const c=state.managers[m.id]||0, p=Math.floor(m.cost*Math.pow(1.65,c));
-        return `<div class="p-2.5 rounded-xl bg-black/40 border border-white/10 flex justify-between items-center gap-2"><div><div class="font-bold text-sm">${m.emoji} ${m.name} <span class="text-xs text-sky-400">${c}명</span></div><div class="text-[11px] text-slate-400">${m.desc}</div></div><button onclick="buyMgr('${m.id}')" ${state.money<p?'disabled':''} class="btn-3d px-3 py-1.5 rounded-lg bg-sky-600 text-xs font-bold shrink-0">${fmt(p)}</button></div>`;
+        return `<div class="p-2.5 rounded-xl bg-black/10 dark:bg-black/40 border border-slate-500/20 flex justify-between items-center gap-2"><div><div class="font-bold text-sm">${m.emoji} ${m.name} <span class="text-xs text-sky-400">${c}명</span></div><div class="text-[11px] text-slate-400">${m.desc}</div></div><button onclick="buyMgr('${m.id}')" ${state.money<p?'disabled':''} class="btn-3d px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-bold shrink-0">${fmt(p)}</button></div>`;
       }).join('');
+
       document.getElementById('estateList').innerHTML = ESTATES.map(e=>{
         const c=state.estates[e.id]||0, p=Math.floor(e.cost*Math.pow(1.75,c));
-        return `<div class="p-2.5 rounded-xl bg-black/40 border border-white/10 flex justify-between items-center gap-2"><div><div class="font-bold text-sm">${e.emoji} ${e.name} <span class="text-xs text-emerald-400">${c}채</span></div><div class="text-[11px] text-slate-400">임대 ${fmt(e.rent)}/10초</div></div><button onclick="buyEst('${e.id}')" ${state.money<p?'disabled':''} class="btn-3d px-3 py-1.5 rounded-lg bg-emerald-600 text-xs font-bold shrink-0">${fmt(p)}</button></div>`;
+        return `<div class="p-2.5 rounded-xl bg-black/10 dark:bg-black/40 border border-slate-500/20 flex justify-between items-center gap-2"><div><div class="font-bold text-sm">${e.emoji} ${e.name} <span class="text-xs text-emerald-400">${c}채</span></div><div class="text-[11px] text-slate-400">임대 ${fmt(e.rent)}/10초</div></div><button onclick="buyEst('${e.id}')" ${state.money<p?'disabled':''} class="btn-3d px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold shrink-0">${fmt(p)}</button></div>`;
       }).join('');
+
       document.getElementById('titleList').innerHTML = TITLES.map(t=>{
         const o=state.titlesOwned.includes(t.id), eq=state.equippedTitle===t.id;
-        return `<div class="p-2 rounded-xl bg-black/40 border border-white/10 flex justify-between items-center gap-2"><div><div class="font-bold text-xs">${t.name}</div><div class="text-[10px] text-slate-400">${t.desc}</div></div><button onclick="buyTitle('${t.id}')" ${!o&&state.shards<t.cost?'disabled':''} class="btn-3d px-2.5 py-1 rounded-lg ${eq?'bg-amber-400 text-slate-950':'bg-purple-600'} text-xs font-bold">${eq?'장착중':o?'장착':`🔮${t.cost}`}</button></div>`;
+        return `<div class="p-2 rounded-xl bg-black/10 dark:bg-black/40 border border-slate-500/20 flex justify-between items-center gap-2"><div><div class="font-bold text-xs">${t.name}</div><div class="text-[10px] text-slate-400">${t.desc}</div></div><button onclick="buyTitle('${t.id}')" ${!o&&state.shards<t.cost?'disabled':''} class="btn-3d px-2.5 py-1 rounded-lg ${eq?'bg-amber-400 text-slate-950':'bg-purple-600 text-white'} text-xs font-bold">${eq?'장착중':o?'장착':`🔮${t.cost}`}</button></div>`;
       }).join('');
+
       document.getElementById('flexList').innerHTML = FLEX.map(f=>{
         const o=state.flexOwned.includes(f.id);
-        return `<div class="p-2 rounded-xl bg-black/40 border border-white/10 flex justify-between items-center gap-2"><div><div class="font-bold text-xs">${f.emoji} ${f.name}</div><div class="text-[10px] text-slate-400">${f.desc}</div></div><button onclick="buyFlex('${f.id}')" ${o||state.money<f.cost?'disabled':''} class="btn-3d px-2.5 py-1 rounded-lg ${o?'bg-slate-600':'bg-amber-600'} text-xs font-bold">${o?'보유':fmt(f.cost)}</button></div>`;
+        return `<div class="p-2 rounded-xl bg-black/10 dark:bg-black/40 border border-slate-500/20 flex justify-between items-center gap-2"><div><div class="font-bold text-xs">${f.emoji} ${f.name}</div><div class="text-[10px] text-slate-400">${f.desc}</div></div><button onclick="buyFlex('${f.id}')" ${o||state.money<f.cost?'disabled':''} class="btn-3d px-2.5 py-1 rounded-lg ${o?'bg-slate-600':'bg-amber-600'} text-white text-xs font-bold">${o?'보유':fmt(f.cost)}</button></div>`;
       }).join('');
+
       document.getElementById('prestigeList').innerHTML = PRESTIGE_UPGS.map(u=>{
         const lv=state.prestigeUpgs[u.id]||0, mx=u.max&&lv>=u.max, c=u.base+lv;
-        return `<div class="p-2 rounded-xl bg-black/40 border border-amber-400/25 flex justify-between items-center gap-2"><div><div class="font-bold text-xs">${u.name} <span class="text-purple-300">Lv.${lv}</span></div><div class="text-[10px] text-slate-400">${u.desc}</div></div><button onclick="buyPUpg('${u.id}')" ${mx||state.prestigePts<c?'disabled':''} class="btn-3d px-2.5 py-1 rounded-lg bg-purple-600 text-xs font-bold">${mx?'MAX':c+' PP'}</button></div>`;
+        return `<div class="p-2 rounded-xl bg-black/15 dark:bg-black/40 border border-amber-400/25 flex justify-between items-center gap-2"><div><div class="font-bold text-xs">${u.name} <span class="text-purple-400">Lv.${lv}</span></div><div class="text-[10px] text-slate-400">${u.desc}</div></div><button onclick="buyPUpg('${u.id}')" ${mx||state.prestigePts<c?'disabled':''} class="btn-3d px-2.5 py-1 rounded-lg bg-purple-600 text-white text-xs font-bold">${mx?'MAX':c+' PP'}</button></div>`;
       }).join('');
+
+      // 스킨 도감
+      document.getElementById('skinGrid').innerHTML = TIERS.map(t => {
+        const unlocked = state.unlockedTiers.includes(t.id);
+        const eq = state.equippedSkin === String(t.id);
+        return `<div class="p-2.5 rounded-xl border ${eq?'border-amber-400 bg-amber-500/15':'border-slate-500/20 bg-black/10 dark:bg-black/40'} flex items-center justify-between gap-2 ${unlocked?'':'opacity-55'}">
+          <div>
+            <div class="font-bold text-xs">${unlocked?'✅':'🔒'} Tier ${t.id} · ${t.name} <span class="text-slate-400">(${t.range})</span></div>
+            <div class="text-[10px] text-slate-400">배경: ${t.bgLabel}</div>
+          </div>
+          <div class="flex items-center gap-1">
+            <label class="btn-3d px-2 py-1 rounded-lg bg-slate-700 text-white text-[10px] font-bold cursor-pointer">PNG<input type="file" accept="image/*" onchange="uploadCustomSkin(${t.id}, event)" class="hidden"/></label>
+            <button onclick="equipSkin('${t.id}')" ${!unlocked?'disabled':''} class="btn-3d px-2.5 py-1 rounded-lg ${eq?'bg-amber-400 text-slate-950':'bg-indigo-600 text-white'} text-xs font-bold">${eq?'장착중':unlocked?'장착':'잠김'}</button>
+          </div>
+        </div>`;
+      }).join('');
+
+      // 명예의 전당 & 업적
+      if (state.hof) {
+        document.getElementById('hofStatus').textContent = `달성 (${state.hof.date})`;
+        document.getElementById('hofContent').innerHTML = `시도 <b>${state.hof.attempts}회</b> · 나락 <b>${state.hof.destroys}회</b> · 소요 <b>${state.hof.elapsedMin}분</b> · 최고자본 <b>${fmt(state.hof.peakMoney)}</b>`;
+      }
       const ab = achBonus();
       document.getElementById('uiAchSum').textContent = `${state.achievements.length} / ${ACHS.length}`;
       document.getElementById('uiAchInc').textContent = ab.inc;
       document.getElementById('uiAchLuck').textContent = ab.luck;
       document.getElementById('achList').innerHTML = ACHS.map(a=>{
         const d=state.achievements.includes(a.id);
-        return `<div class="p-2 rounded-xl border ${d?'bg-amber-500/20 border-amber-400/60':'bg-black/30 border-white/10 opacity-55'}"><div class="font-bold text-xs">${d?a.emoji:'🔒'} ${a.name}</div><div class="text-[10px] text-slate-300">${a.desc}</div></div>`;
+        return `<div class="p-2 rounded-xl border ${d?'bg-amber-500/20 border-amber-400/60':'bg-black/10 dark:bg-black/30 border-slate-500/20 opacity-55'}"><div class="font-bold text-xs">${d?a.emoji:'🔒'} ${a.name}</div><div class="text-[10px] text-slate-400">${a.desc}</div></div>`;
       }).join('');
     }
 
@@ -1322,7 +1874,7 @@
       document.getElementById('slotList').innerHTML = [1,2,3].map(n=>{
         const raw = localStorage.getItem(PREFIX+n); let info='비어 있음';
         if(raw){ try{ const p=JSON.parse(raw); info=`+${p.level||0} · ${fmt(p.money||0)}`; }catch{} }
-        return `<div class="p-2 rounded-xl border ${slot===n?'border-amber-400 bg-amber-500/15':'border-white/10 bg-slate-900/70'} flex justify-between items-center text-xs"><div><b>슬롯 ${n}</b><div class="text-slate-400 text-[11px]">${info}</div></div><div class="flex gap-1"><button onclick="loadSlot(${n})" class="btn-3d px-2 py-1 rounded bg-indigo-600 font-bold">전환</button><button onclick="delSlot(${n})" class="btn-3d px-2 py-1 rounded bg-rose-600 font-bold">초기화</button></div></div>`;
+        return `<div class="p-2 rounded-xl border ${slot===n?'border-amber-400 bg-amber-500/15':'border-slate-500/20 bg-black/10 dark:bg-slate-900/70'} flex justify-between items-center text-xs"><div><b>슬롯 ${n}</b><div class="text-slate-400 text-[11px]">${info}</div></div><div class="flex gap-1 text-white"><button onclick="loadSlot(${n})" class="btn-3d px-2 py-1 rounded bg-indigo-600 font-bold">전환</button><button onclick="delSlot(${n})" class="btn-3d px-2 py-1 rounded bg-rose-600 font-bold">초기화</button></div></div>`;
       }).join('');
     }
 
@@ -1333,28 +1885,46 @@
       document.getElementById('tab-'+t).classList.remove('hidden');
       document.querySelectorAll('.tab-btn').forEach(b=>{
         const on = b.dataset.tab===t;
-        b.className = `tab-btn py-3 border-b-2 ${on?'border-amber-400 text-amber-300':'border-transparent text-slate-400'}`;
+        b.className = `tab-btn py-3 border-b-2 ${on?'border-amber-400 text-amber-500 dark:text-amber-300':'border-transparent text-slate-400'}`;
       });
       if(t==='save') renderSlots();
     }
+
     let cfmFn=null;
     function openCfm(t,d,fn){ document.getElementById('cfmTitle').textContent=t; document.getElementById('cfmDesc').textContent=d; cfmFn=fn; const m=document.getElementById('cfmModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
     function closeCfm(){ const m=document.getElementById('cfmModal'); m.classList.add('hidden'); m.classList.remove('flex'); cfmFn=null; }
     document.getElementById('cfmOk').onclick=()=>{ if(cfmFn)cfmFn(); closeCfm(); };
     function renderAll(){ renderHero(); renderLists(); if(tab==='save') renderSlots(); }
 
-    /* ================= 루프 ================= */
-    setInterval(()=>{ state.money += autoPerSec()/4; renderHero(); }, 250);
+    /* =========================================================================
+       11. 메인 루프 (자동 수익 / 임대료 / 시장 이벤트 / 돌발 선택지)
+       ========================================================================= */
+    setInterval(()=>{ addMoney(autoPerSec()/4, false); renderHero(); }, 250);
+
     setInterval(()=>{
-      mTimer--; if(mTimer<=0){ mTimer=25; mIdx=Math.floor(Math.random()*MARKETS.length); addLog(`📢 시장 변동: <b>${MARKETS[mIdx].icon} ${MARKETS[mIdx].name}</b>`, 'info'); }
-      rTimer--; if(rTimer<=0){
-        rTimer=10; const rt=rentTotal(); if(rt>0){ state.money+=rt; addLog(`🏘️ 임대 정산: <b>+${fmt(rt)}</b>`, 'success'); }
-        if(state.debt>0){ const intr=Math.ceil(state.debt*0.02*MARKETS[mIdx].loan); if(state.money>=intr)state.money-=intr; else state.debt+=intr; }
+      mTimer--;
+      if(mTimer<=0){ mTimer=25; mIdx=Math.floor(Math.random()*MARKETS.length); addLog(`📢 시장 변동: <b>${MARKETS[mIdx].icon} ${MARKETS[mIdx].name}</b>`, 'info'); }
+
+      rTimer--;
+      if(rTimer<=0){
+        rTimer=10;
+        const rt=rentTotal();
+        if(rt>0){ addMoney(rt, true); playSfx('cash'); addLog(`🏘️ 임대 정산: <b>+${fmt(rt)}</b>`, 'success'); }
+        if(state.debt>0){
+          const intr=Math.ceil(state.debt*0.02*MARKETS[mIdx].loan);
+          if(state.money>=intr) state.money-=intr; else state.debt+=intr;
+        }
+      }
+
+      eventTimer--;
+      if(eventTimer<=0){
+        eventTimer=45;
+        if(!pendingEvent) triggerRandomEvent();
       }
       renderHero();
     }, 1000);
-    setInterval(()=>saveGame(false), 8000);
 
+    setInterval(()=>saveGame(), 8000);
     window.onload = () => loadSlot(1);
   </script>
 </body>
