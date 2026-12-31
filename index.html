@@ -162,6 +162,13 @@
     .expr-tense { animation: charTense 0.16s linear infinite; }
     .expr-cheer { animation: charCheer 0.55s ease-in-out 2; }
     .expr-despair { animation: charDespair 0.6s ease-out forwards; }
+    .expr-despair img { filter:grayscale(1); transform:translateY(8%) rotate(10deg); }
+    #charMotionWrap::after { position:absolute;right:0;top:0;font-size:24px }
+    .expr-tense::after { content:"😬" }
+    .expr-cheer::after { content:"🥳" }
+    .expr-despair::after { content:"😭" }
+    #rankUp[open] { margin:auto;width:min(90vw,320px);max-height:88dvh;overflow:auto;background:#182035;color:white;border-radius:20px;padding:18px;text-align:center }
+    #rankUp::backdrop { background:#000b }
 
     /* SVG 표정 레이어 토글 */
     .face-idle, .face-tense, .face-cheer, .face-despair { display: none; }
@@ -542,6 +549,12 @@
                   <span>획득 예정</span>
                   <span id="uiPGain" class="font-comic text-lg text-amber-400">0 PP</span>
                 </div>
+                <div id="pathNow" class="text-xs"></div>
+                <select id="nextPath" aria-label="환생 후 성향" style="width:100%;min-width:0;min-height:42px;margin:8px 0;padding:0 10px;border-radius:10px;background:#fff;color:#111;font-size:14px">
+                  <option value="1">확률형 · 성공 +3%p</option>
+                  <option value="2">자산형 · 수입 +30%</option>
+                  <option value="3">도박형 · 올인 하락·나락 25% 감소</option>
+                </select>
                 <button id="btnPrestige" onclick="doPrestige()" class="btn-3d w-full py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-amber-500 text-white font-game text-base">환생 실행하기</button>
                 <div id="prestigeList" class="mt-3 space-y-2"></div>
               </div>
@@ -709,12 +722,12 @@
       { lv:12, title:"영앤리치 건물주", work:"임대 계약", auto:980000, click:890000, cost:8000000, succ:33, main:26, down:26, dest:15 },
       { lv:13, title:"엔터 의장", work:"월드투어 개최", auto:2200000, click:1900000, cost:18500000, succ:30, main:25, down:27, dest:18 },
       { lv:14, title:"그룹 부회장", work:"M&A 협상", auto:5000000, click:4100000, cost:43000000, succ:27, main:25, down:26, dest:22 },
-      { lv:15, title:"금융 황제", work:"글로벌 딜", auto:11500000, click:9000000, cost:100000000, succ:24, main:24, down:27, dest:25 },
-      { lv:16, title:"재벌 총수", work:"계열사 합병", auto:26000000, click:20000000, cost:240000000, succ:21, main:24, down:26, dest:29 },
-      { lv:17, title:"화성 식민지 주주", work:"로켓 발사", auto:60000000, click:45000000, cost:580000000, succ:18, main:24, down:25, dest:33 },
-      { lv:18, title:"은하 무역 거물", work:"소행성 채굴", auto:140000000, click:100000000, cost:1400000000, succ:15, main:24, down:24, dest:37 },
-      { lv:19, title:"차원 의장", work:"시간 차익거래", auto:330000000, click:225000000, cost:3400000000, succ:13, main:24, down:22, dest:41 },
-      { lv:20, title:"다중우주 창조주", work:"우주 창조", auto:800000000, click:510000000, cost:8500000000, succ:11, main:23, down:21, dest:45 },
+      { lv:15, title:"금융 황제", work:"글로벌 딜", auto:11500000, click:9000000, cost:100000000, succ:28, main:29, down:27, dest:16 },
+      { lv:16, title:"재벌 총수", work:"계열사 합병", auto:26000000, click:20000000, cost:240000000, succ:25, main:29, down:26, dest:20 },
+      { lv:17, title:"화성 식민지 주주", work:"로켓 발사", auto:60000000, click:45000000, cost:580000000, succ:22, main:29, down:25, dest:24 },
+      { lv:18, title:"은하 무역 거물", work:"소행성 채굴", auto:140000000, click:100000000, cost:1400000000, succ:19, main:29, down:24, dest:28 },
+      { lv:19, title:"차원 의장", work:"시간 차익거래", auto:330000000, click:225000000, cost:3400000000, succ:17, main:29, down:22, dest:32 },
+      { lv:20, title:"다중우주 창조주", work:"우주 창조", auto:800000000, click:510000000, cost:8500000000, succ:15, main:28, down:21, dest:36 },
     ];
     function getStage(lv) {
       if (lv < STAGES.length) return STAGES[lv];
@@ -724,7 +737,7 @@
         auto: Math.floor(800000000 * Math.pow(2.15, ex)),
         click: Math.floor(510000000 * Math.pow(2.05, ex)),
         cost: Math.floor(8500000000 * Math.pow(2.25, ex)),
-        succ: Math.max(4, 11 - Math.floor(ex / 2)), main:23, down:21, dest: Math.min(52, 45 + Math.floor(ex / 2))
+        succ: Math.max(6,15-Math.floor(ex/2)), main:28, down:21, dest: Math.min(45,36+Math.floor(ex/2))
       };
     }
 
@@ -1047,7 +1060,7 @@
       estates: { studio:0, officetel:0, building:0, tower:0 },
       titlesOwned: [], equippedTitle: null, flexOwned: [],
       unlockedTiers: [0], equippedSkin: 'auto',
-      comeback: { active:false, reward:0 },
+      path:0, comeback:{active:false,reward:0,from:0},
       prestigePts: 0, prestigeUpgs: { income:0, luck:0, start:0 },
       achievements: [],
       hof: null,
@@ -1056,6 +1069,7 @@
     });
 
     function loadSlot(n) {
+      if (busy) return;
       slot = n;
       try {
         const raw = localStorage.getItem(PREFIX + n);
@@ -1072,6 +1086,9 @@
           };
         } else state = defState();
       } catch { state = defState(); }
+      if (![0,1,2,3].includes(state.path)) state.path=0;
+      if (!Number.isInteger(state.comeback.from)) state.comeback.from=0;
+      document.getElementById('nextPath').value=state.path||1;
       document.getElementById('slotBadge').textContent = `슬롯 ${n}`;
       document.getElementById('volSlider').value = Math.round(state.settings.volume * 100);
       applyTheme();
@@ -1096,9 +1113,11 @@
     }
 
     function importJSON(e) {
+      if (busy) return;
       const f = e.target.files?.[0]; if (!f) return;
       const r = new FileReader();
       r.onload = () => {
+      if (busy) return;
         try {
           const p = JSON.parse(String(r.result));
           if (typeof p.level !== 'number') throw new Error();
@@ -1328,7 +1347,9 @@
       FLEX.forEach(f=>{ if(state.flexOwned.includes(f.id)){ inc+=f.inc||0; luck+=f.luck||0; }});
       MANAGERS.forEach(m=>{ luck += (state.managers[m.id]||0)*m.luck; });
       const a = achBonus(); inc += a.inc; luck += a.luck;
-      return { mult:1+inc/100, luck };
+      const t=getTierByLevel(state.level);
+      luck+=(state.path===1?3:0)+[0,0,1,0,2,3][t];
+      return {mult:(1+inc/100)*(state.path===2?1.3:1)*[1.05,1.08,1,1.12,1,1][t],luck};
     };
     const autoPerSec = () => {
       let b = getStage(state.level).auto;
@@ -1347,18 +1368,17 @@
     function getRates() {
       const st = getStage(state.level), fev = state.failStreak*4, ch = state.luck>0?10:0, pl = passive().luck, mp = mode==='allin'?-8:0;
       const succ = Math.max(3, Math.min(100, +(st.succ+fev+ch+pl+mp).toFixed(1)));
-      const rem = Math.max(0, +(100-succ).toFixed(1));
-      if (mode==='safe') return { succ, main:rem, down:0, dest:0, fev };
-      const ft = st.main+st.down+st.dest;
-      if (rem<=0 || ft<=0) return { succ, main:0, down:0, dest:0, fev };
-      const main = +(rem*(st.main/ft)).toFixed(1), down = +(rem*(st.down/ft)).toFixed(1), dest = Math.max(0, +(rem-main-down).toFixed(1));
-      return { succ, main, down, dest, fev };
+      const left=1000-Math.round(succ*10), total=st.main+st.down+st.dest;
+      const k=mode==='safe'||!total?0:left/total*(mode==='allin'&&state.path===3?0.75:1);
+      const d=Math.round(k*st.dest), h=Math.min(left-d,Math.round(k*st.down));
+      return {succ,main:(left-d-h)/10,down:h/10,dest:d/10,fev,mode,slot};
     }
 
     /* =========================================================================
        7. 강화 실행 (고단계 텐션 연출 + 나락 흑백 연출 + +20 엔딩)
        ========================================================================= */
     function setMode(m) {
+      if (busy) return;
       mode = m;
       ['normal','safe','allin'].forEach(k=>{
         const el = document.getElementById('m'+k[0].toUpperCase()+k.slice(1));
@@ -1391,8 +1411,8 @@
       busy = true;
       spendMoney(cost, true);
       state.stats.attempts++;
+      const rates = lockedRates = getRates(), prev = state.level;
       if (state.luck > 0) state.luck--;
-      const rates = getRates(), prev = state.level;
       renderHero();
 
       const useTension = prev >= 10 && !state.settings.fastMode;
@@ -1432,7 +1452,9 @@
     }
 
     function resolveEnhance(rates, prev) {
-      const roll = Math.random()*100;
+      const {mode}=rates;
+      if (slot!==rates.slot) return;
+      const roll = Math.floor(Math.random()*1000)/10;
       const rect = document.getElementById('heroStage').getBoundingClientRect();
       const x = rect.left + rect.width/2, y = rect.top + rect.height*0.48;
 
@@ -1445,6 +1467,8 @@
         const newTier = getTierByLevel(state.level);
         if (!state.unlockedTiers.includes(newTier)) {
           state.unlockedTiers.push(newTier);
+          if (state.level<20 || state.hof) promote(newTier);
+          else pendingTier=newTier;
           toast('👕 새 스킨 해금!', `[${TIERS[newTier].name}] 외형이 스킨 도감에 추가되었습니다.`);
         }
 
@@ -1468,18 +1492,18 @@
             peakMoney: state.stats.peakMoney,
             prestiges: state.stats.prestiges
           };
-          setTimeout(() => openEndingModal(), 650);
+          openEndingModal();
         }
       } else {
         state.succStreak=0; state.failStreak++; state.stats.fails++;
         const sh = Math.floor(Math.random()*3)+1; state.shards+=sh; state.stats.totalShards+=sh;
 
-        if (roll < rates.succ + rates.main || mode==='safe') {
+        if (roll < (1000-Math.round((rates.down+rates.dest)*10))/10) {
           playSfx('maintain'); flash('rgba(251,191,36,0.14)');
           setExpression('idle');
           showStamp('fail', '등급 유지!', `흑역사 조각 +${sh}`);
           addLog(`😐 <b>[+${prev}]</b> 유지 (흑역사 +${sh})`, 'info');
-        } else if (roll < rates.succ + rates.main + rates.down) {
+        } else if (roll < (1000-Math.round(rates.dest*10))/10) {
           const drop = mode==='allin'?2:1;
           state.level = Math.max(0, state.level - drop);
           playSfx('downgrade'); flash('rgba(249,115,22,0.25)'); shake(false);
@@ -1508,15 +1532,15 @@
             setExpression('despair', 2200);
             showStamp('fail', '강화 실패?! 나락!!', `흑역사 조각 +${sh}`);
             addLog(`💥 <b>[+${prev} → +0]</b> 인생 나락!! (흑역사 +${sh})`, 'destroy');
-            activateComeback(prev);
+            activateComeback(prev,prev);
           }
         }
       }
     }
 
-    function activateComeback(prev) {
+    function activateComeback(prev,from=0) {
       const rw = Math.max(3000, Math.floor(getStage(Math.max(1, prev)).cost * 0.7));
-      state.comeback = { active:true, reward:rw };
+      state.comeback = { active:true, reward:rw, from };
       toast('⚡ 벼락치기 재기 퀘스트!', '타이밍 미니게임 성공 시 재기 지원금 지급!');
     }
 
@@ -1524,10 +1548,11 @@
        8. 타이밍 알바 / 재기 퀘스트 미니게임 & 인생 돌발 선택지 & 엔딩 모달
        ========================================================================= */
     function openTimingModal(isComeback) {
+      if (busy || (isComeback&&!state.comeback.active)) return;
       timingIsComeback = isComeback;
       document.getElementById('timingTitle').textContent = isComeback ? '⚡ 벼락치기 재기 퀘스트!' : '🎯 타이밍 알바!';
       document.getElementById('timingDesc').textContent = isComeback
-        ? `초록/황금 구간에 멈추면 재기 지원금 ${fmt(state.comeback.reward)} 즉시 지급!`
+        ? `초록 이상 지원금 ${fmt(state.comeback.reward)} · ${state.comeback.from?`최대 +${Math.floor(state.comeback.from*70/100)}까지 복구 (가운데 60% 안에 멈추세요)`:"지원금만 지급"}`
         : '움직이는 바를 초록(2배) 또는 황금 중앙(3.5배)에 맞춰 멈추세요!';
       document.getElementById('timingResult').textContent = '타이밍을 노리세요!';
       document.getElementById('btnTimingHit').disabled = false;
@@ -1555,6 +1580,7 @@
       const resEl = document.getElementById('timingResult');
 
       if (timingIsComeback) {
+        const from=state.comeback.from||0;
         if (isGold || isGreen) {
           const mult = isGold ? 1.5 : 1.0;
           const rw = Math.floor(state.comeback.reward * mult);
@@ -1563,10 +1589,13 @@
           state.comeback = { active:false, reward:0 };
           resEl.textContent = `🎉 재기 성공! +${fmt(rw)} 획득!`;
           addLog(`⚡ <b>재기 퀘스트 성공!</b> +${fmt(rw)} 획득`, 'success');
-        } else {
-          playSfx('maintain');
-          resEl.textContent = '😅 아깝다! 다시 도전해보세요.';
         }
+        const pct=isGold?70:isGreen?45:timingPos>=20&&timingPos<=80?20:0;
+        const target=Math.floor(from*pct/100);
+        state.level=Math.max(state.level,target);
+        if (isGreen || (pct&&from)) state.comeback={active:false,reward:0,from:0};
+        if (!isGreen) resEl.textContent=pct?'아쉬움':'빗나감 · 복구 없음, 다시 도전!';
+        if (from&&pct) resEl.textContent+=' '+(isGold?'완벽':isGreen?'좋음':'부분 복구')+' · 현재 +'+state.level;
       } else {
         const base = clickAmt() * 4;
         if (isGold) {
@@ -1642,6 +1671,7 @@
       m.classList.remove('hidden'); m.classList.add('flex');
     }
     function closeEndingModal() {
+      if (pendingTier!==null) { promote(pendingTier); pendingTier=null; }
       const m = document.getElementById('endingModal');
       m.classList.add('hidden'); m.classList.remove('flex');
     }
@@ -1660,7 +1690,7 @@
     function buyItem(it, cur) {
       const sc = Math.pow(1.35, Math.floor(state.stats.maxLevel/4));
       if (it==='protect') {
-        if (cur==='money') { const p=Math.floor(5000*sc); if(state.money<p)return; spendMoney(p, true); }
+        if (cur==='money') { const p=shieldPrice(); if(state.money<p)return; spendMoney(p, true); }
         else { if(state.shards<3)return; state.shards-=3; }
         state.protect++;
       } else {
@@ -1689,6 +1719,7 @@
       const f = e.target.files?.[0]; if (!f) return;
       const url = URL.createObjectURL(f);
       customImgCache[tierId] = url;
+      lastRenderedTier=-1;
       toast('🖼️ 커스텀 이미지 적용', `Tier ${tierId} 외형에 이미지가 적용되었습니다.`);
       renderHero();
       e.target.value = '';
@@ -1702,8 +1733,11 @@
       if (p<=0) return; spendMoney(p, true); state.debt-=p; playSfx('buy'); addLog(`✅ 대출 ${fmt(p)} 상환`, 'success'); saveGame(); renderAll();
     }
     function doPrestige() {
+      if (busy) return;
       const g = pGain(); if (g<=0) return;
       openCfm('환생할까요?', `계급·자본·부동산·부채를 초기화하고 ${g} PP를 획득합니다.`, ()=>{
+      if (busy) return;
+        state.path=Number(document.getElementById('nextPath').value);
         state.prestigePts+=g; state.stats.prestiges++; state.level=0;
         state.money = 1500 + state.prestigeUpgs.start*5000; state.debt=0; state.failStreak=0; state.succStreak=0;
         state.managers={part:0,sec:0,cfo:0}; state.estates={studio:0,officetel:0,building:0,tower:0};
@@ -1736,8 +1770,46 @@
       b.prepend(d); while (b.children.length>25) b.removeChild(b.lastChild);
     }
 
+    let lockedRates, pendingTier=null;
+    const powers=['생활력 · 수입 +5%','빠른 발 · 수입 +8%','협상력 · 성공 +1%p','임대왕 · 수입 +12%','인맥 · 성공 +2%p','창조력 · 성공 +3%p'];
+    function shieldPrice(){
+      const st=getStage(state.level);
+      return st.dest?Math.max(5000,Math.floor(st.cost*MARKETS[mIdx].cost*0.45)):5000;
+    }
+    function paintChar(t,img,svg){
+      img.classList.add('hidden');
+      svg.classList.remove('hidden');
+      let custom=customImgCache[t];
+      const src='assets/char_'+t+'.webp';
+      img.onload=()=>{ img.classList.remove('hidden'); svg.classList.add('hidden'); };
+      img.onerror=()=>{ if(custom){ custom=null; img.src=src; } };
+      img.src=custom||src;
+    }
+    function promote(t){
+      const box=document.createElement('dialog');
+      box.id='rankUp';
+      const line=['시작해 보자!','이제 길이 보여!','내 이름으로 계약했어!','한강이 한눈에 보여!','세상이 내 무대야!','새 우주를 열었어!'][t];
+      box.innerHTML=`<h2 class="text-xl font-bold">승급! ${TIERS[t].name}</h2>
+        <div style="height:min(42vh,245px);margin:12px auto"><img alt="승급 캐릭터" class="w-full h-full object-contain"><div class="h-full expr-idle">${getCharSvg(t)}</div></div>
+        <strong>${powers[t]}</strong><p>“${line}”</p><button class="p-3 text-amber-300">닫기</button>`;
+      document.body.append(box);
+      const img=box.querySelector('img');
+      paintChar(t,img,img.nextElementSibling);
+      box.onclick=()=>box.close();
+      box.onclose=()=>box.remove();
+      box.showModal();
+    }
     function renderHero() {
-      const st = getStage(state.level), rates = getRates(), mk = MARKETS[mIdx];
+      let badge=document.getElementById('tierPower');
+      if(!badge){
+        badge=document.createElement('div');
+        badge.id='tierPower';
+        badge.className='relative z-10 mt-2 mx-auto w-fit max-w-full rounded-lg bg-indigo-950 px-2 py-1 text-xs text-amber-200';
+        document.getElementById('heroStage').append(badge);
+      }
+      badge.textContent='✨ '+powers[getTierByLevel(state.level)];
+      document.getElementById('pathNow').textContent='현재 성향 · '+['없음','확률형','자산형','도박형'][state.path];
+      const st = getStage(state.level), rates = busy ? lockedRates : getRates(), mk = MARKETS[mIdx];
       const activeTier = state.equippedSkin === 'auto' ? getTierByLevel(state.level) : Number(state.equippedSkin);
 
       // 상단 3대 HUD
@@ -1762,12 +1834,12 @@
         document.getElementById('stageBgWrap').innerHTML = getBgSvg(activeTier);
         document.getElementById('charSvgWrap').innerHTML = getCharSvg(activeTier);
 
-        // 외부 assets/char_N.png 또는 커스텀 업로드 이미지 시도 (없으면 SVG 자동 유지)
-        const imgEl = document.getElementById('charCustomImg');
-        const svgEl = document.getElementById('charSvgWrap');
-        imgEl.onload = () => { imgEl.classList.remove('hidden'); svgEl.classList.add('hidden'); };
-        imgEl.onerror = () => { imgEl.classList.add('hidden'); svgEl.classList.remove('hidden'); };
-        imgEl.src = customImgCache[activeTier] || `assets/char_${activeTier}.png`;
+        const bg=document.getElementById('stageBgWrap');
+        const pic=new Image();
+        pic.className='w-full h-full object-cover';
+        pic.onload=()=>{ if (lastRenderedTier===activeTier) bg.replaceChildren(pic); };
+        pic.src='assets/bg_'+activeTier+'.webp';
+        paintChar(activeTier,document.getElementById('charCustomImg'),document.getElementById('charSvgWrap'));
       }
 
       // 4단계 망치 진화
@@ -1812,7 +1884,7 @@
       const sc = Math.pow(1.35, Math.floor(state.stats.maxLevel/4));
       document.getElementById('cntProt').textContent = state.protect;
       document.getElementById('cntLuck').textContent = state.luck;
-      document.getElementById('bProtMoney').textContent = fmt(Math.floor(5000*sc));
+      document.getElementById('bProtMoney').textContent = fmt(shieldPrice());
       document.getElementById('bLuckMoney').textContent = fmt(Math.floor(3000*sc));
       document.getElementById('uiLoanLim').textContent = fmt(loanLim());
       document.getElementById('uiLoanDebt').textContent = fmt(state.debt);
@@ -1885,7 +1957,7 @@
       }).join('');
     }
 
-    function delSlot(n) { openCfm(`슬롯 ${n} 초기화`, '해당 슬롯의 모든 데이터가 삭제됩니다.', ()=>{ localStorage.removeItem(PREFIX+n); if(n===slot) loadSlot(n); else renderSlots(); }); }
+    function delSlot(n) { if (busy) return; openCfm(`슬롯 ${n} 초기화`, '해당 슬롯의 모든 데이터가 삭제됩니다.', ()=>{ if (busy) return; localStorage.removeItem(PREFIX+n); if(n===slot) loadSlot(n); else renderSlots(); }); }
     function switchTab(t) {
       tab = t;
       document.querySelectorAll('.tab-panel').forEach(el=>el.classList.add('hidden'));
